@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPU6050 Real-Time Data Visualization</title>
+    <script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .status {
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        
+        .status.connected {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status.disconnected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .info-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .info-card h3 {
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        .info-card .value {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+        
+        .graph-container {
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .graph-container h2 {
+            margin-bottom: 15px;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .graph {
+            width: 100%;
+            height: 400px;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .control-group label {
+            font-weight: bold;
+        }
+        
+        .control-group select {
+            padding: 8px 15px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 MPU6050 Real-Time Data Visualization</h1>
+        
+        <div id="status" class="status disconnected">
+            ⚠️ Connecting to server...
+        </div>
+        
+        <div class="info-panel">
+            <div class="info-card">
+                <h3>Temperature</h3>
+                <div class="value" id="temp-value">--°C</div>
+            </div>
+            <div class="info-card">
+                <h3>Sample Rate</h3>
+                <div class="value" id="sample-rate">-- Hz</div>
+            </div>
+            <div class="info-card">
+                <h3>Data Points</h3>
+                <div class="value" id="data-points">--</div>
+            </div>
+            <div class="info-card">
+                <h3>Update Rate</h3>
+                <div class="value" id="update-rate">-- ms</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="axis-select">Select Axis:</label>
+                <select id="axis-select">
+                    <option value="x">X Axis</option>
+                    <option value="y">Y Axis</option>
+                    <option value="z">Z Axis</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="graph-container">
+            <h2>📊 Accelerometer - Raw vs Filtered Data</h2>
+            <div id="accel-graph" class="graph"></div>
+        </div>
+        
+        <div class="graph-container">
+            <h2>🔄 Gyroscope - Raw vs Filtered Data</h2>
+            <div id="gyro-graph" class="graph"></div>
+        </div>
+        
+        <div class="graph-container">
+            <h2>📈 Accelerometer FFT (Frequency Domain)</h2>
+            <div id="accel-fft-graph" class="graph"></div>
+        </div>
+        
+        <div class="graph-container">
+            <h2>📉 Gyroscope FFT (Frequency Domain)</h2>
+            <div id="gyro-fft-graph" class="graph"></div>
+        </div>
+        
+        <footer>
+            <p>MPU6050 Sensor Data Visualization | ESP32 + WebSocket + Python</p>
+        </footer>
+    </div>
+    
+    <script>
+        // WebSocket connection
+        let ws;
+        let currentAxis = 'x';
+        let lastUpdateTime = Date.now();
+        let updateCount = 0;
+        let startTime = Date.now();
+        
+        // Get the server's IP from the current page URL
+        const serverIP = window.location.hostname;
+        
+        function connectWebSocket() {
+            ws = new WebSocket(`ws://${serverIP}:8766`);
+            
+            ws.onopen = function() {
+                console.log('Connected to server');
+                document.getElementById('status').className = 'status connected';
+                document.getElementById('status').innerHTML = '✅ Connected to server';
+            };
+            
+            ws.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                updateGraphs(data);
+                updateInfo(data);
+            };
+            
+            ws.onerror = function(error) {
+                console.error('WebSocket error:', error);
+                document.getElementById('status').className = 'status disconnected';
+                document.getElementById('status').innerHTML = '❌ Connection error';
+            };
+            
+            ws.onclose = function() {
+                console.log('Disconnected from server');
+                document.getElementById('status').className = 'status disconnected';
+                document.getElementById('status').innerHTML = '⚠️ Disconnected. Reconnecting...';
+                setTimeout(connectWebSocket, 3000);
+            };
+        }
+        
+        function updateInfo(data) {
+            // Update temperature
+            document.getElementById('temp-value').textContent = data.temp.toFixed(2) + '°C';
+            
+            // Calculate sample rate
+            updateCount++;
+            const elapsed = (Date.now() - startTime) / 1000;
+            const sampleRate = (data.timestamps.length / elapsed).toFixed(1);
+            document.getElementById('sample-rate').textContent = sampleRate + ' Hz';
+            
+            // Update data points
+            document.getElementById('data-points').textContent = data.timestamps.length;
+            
+            // Calculate update rate
+            const now = Date.now();
+            const updateRate = now - lastUpdateTime;
+            lastUpdateTime = now;
+            document.getElementById('update-rate').textContent = updateRate + ' ms';
+        }
+        
+        function updateGraphs(data) {
+            const axis = currentAxis;
+            
+            // Accelerometer graph (Raw vs Filtered)
+            const accelRawData = {
+                x: data.timestamps,
+                y: data.raw.accel[axis],
+                name: 'Raw Data',
+                type: 'scatter',
+                mode: 'lines',
+                line: { color: '#FF6B6B', width: 1 }
+            };
+            
+            const accelFilteredData = {
+                x: data.timestamps,
+                y: data.filtered.accel[axis],
+                name: 'Filtered Data',
+                type: 'scatter',
+                mode: 'lines',
+                line: { color: '#4ECDC4', width: 2 }
+            };
+            
+            const accelLayout = {
+                title: `Accelerometer ${axis.toUpperCase()}-Axis (g)`,
+                xaxis: { title: 'Time (samples)' },
+                yaxis: { title: 'Acceleration (g)' },
+                showlegend: true,
+                legend: { x: 0, y: 1 }
+            };
+            
+            Plotly.react('accel-graph', [accelRawData, accelFilteredData], accelLayout);
+            
+            // Gyroscope graph (Raw vs Filtered)
+            const gyroRawData = {
+                x: data.timestamps,
+                y: data.raw.gyro[axis],
+                name: 'Raw Data',
+                type: 'scatter',
+                mode: 'lines',
+                line: { color: '#FF6B6B', width: 1 }
+            };
+            
+            const gyroFilteredData = {
+                x: data.timestamps,
+                y: data.filtered.gyro[axis],
+                name: 'Filtered Data',
+                type: 'scatter',
+                mode: 'lines',
+                line: { color: '#4ECDC4', width: 2 }
+            };
+            
+            const gyroLayout = {
+                title: `Gyroscope ${axis.toUpperCase()}-Axis (°/s)`,
+                xaxis: { title: 'Time (samples)' },
+                yaxis: { title: 'Angular Velocity (°/s)' },
+                showlegend: true,
+                legend: { x: 0, y: 1 }
+            };
+            
+            Plotly.react('gyro-graph', [gyroRawData, gyroFilteredData], gyroLayout);
+            
+            // Accelerometer FFT
+            const accelFFTData = {
+                x: data.fft.accel_x.freq,
+                y: data.fft.accel_x.magnitude,
+                name: 'FFT Magnitude',
+                type: 'scatter',
+                mode: 'lines',
+                fill: 'tozeroy',
+                line: { color: '#667eea', width: 2 }
+            };
+            
+            const accelFFTLayout = {
+                title: `Accelerometer ${axis.toUpperCase()}-Axis FFT`,
+                xaxis: { title: 'Frequency (Hz)', range: [0, 25] },
+                yaxis: { title: 'Magnitude' },
+                showlegend: false
+            };
+            
+            Plotly.react('accel-fft-graph', [accelFFTData], accelFFTLayout);
+            
+            // Gyroscope FFT
+            const gyroFFTData = {
+                x: data.fft.gyro_x.freq,
+                y: data.fft.gyro_x.magnitude,
+                name: 'FFT Magnitude',
+                type: 'scatter',
+                mode: 'lines',
+                fill: 'tozeroy',
+                line: { color: '#764ba2', width: 2 }
+            };
+            
+            const gyroFFTLayout = {
+                title: `Gyroscope ${axis.toUpperCase()}-Axis FFT`,
+                xaxis: { title: 'Frequency (Hz)', range: [0, 25] },
+                yaxis: { title: 'Magnitude' },
+                showlegend: false
+            };
+            
+            Plotly.react('gyro-fft-graph', [gyroFFTData], gyroFFTLayout);
+        }
+        
+        // Axis selection
+        document.getElementById('axis-select').addEventListener('change', function(e) {
+            currentAxis = e.target.value;
+        });
+        
+        // Initialize connection
+        connectWebSocket();
+    </script>
+</body>
+</html>

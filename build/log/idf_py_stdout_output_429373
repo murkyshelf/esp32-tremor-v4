@@ -1,0 +1,1643 @@
+Command: /home/murky/.espressif/python_env/idf5.5_py3.12_env/bin/python /home/murky/esp/esp-idf/tools/idf_monitor.py -p /dev/ttyUSB0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/murky/Documents/projects/ece-project/v4/build/mpu6050-tester.elf /home/murky/Documents/projects/ece-project/v4/build/bootloader/bootloader.elf -m '/home/murky/.espressif/python_env/idf5.5_py3.12_env/bin/python' '/home/murky/esp/esp-idf/tools/idf.py'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov  4 2025 22:04:10[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f7fch (129020) map[0m
+[0;32mI (132) esp_image: segment 1: paddr=0002f824 vaddr=3ffb0000 size=007f4h (  2036) load[0m
+[0;32mI (133) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=a0470h (656496) map[0m
+[0;32mI (360) esp_image: segment 3: paddr=000d0498 vaddr=3ffb07f4 size=03758h ( 14168) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000d3bf8 vaddr=40080000 size=1914ch (102732) load[0m
+[0;32mI (406) esp_image: segment 5: paddr=000ecd4c vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (418) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (418) boot: Disabling RNG early entropy source...[0m
+[0;32mI (429) cpu_start: Multicore app[0m
+[0;32mI (437) cpu_start: Pro cpu start user code[0m
+[0;32mI (437) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (437) app_init: Application information:[0m
+[0;32mI (438) app_init: Project name:     mpu6050-tester[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Nov  4 2025 22:04:06[0m
+[0;32mI (450) app_init: ELF file SHA256:  6eb3fc28e...[0m
+[0;32mI (455) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (459) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (462) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (466) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (471) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (477) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (482) heap_init: At 3FFB8628 len 000279D8 (158 KiB): DRAM[0m
+[0;32mI (487) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (492) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (498) heap_init: At 4009914C len 00006EB4 (27 KiB): IRAM[0m
+[0;33mW (504) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig[0m
+[0;32mI (516) spi_flash: detected chip: generic[0m
+[0;32mI (520) spi_flash: flash io: dio[0m
+[0;33mW (523) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (535) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (546) main_task: Started on CPU0[0m
+[0;32mI (556) main_task: Calling app_main()[0m
+[0;32mI (556) MAIN: MPU6050 WebSocket Client Starting...[0m
+[0;32mI (676) MPU6050: MPU6050 initialized successfully[0m
+[0;32mI (676) MPU6050: WHO_AM_I: 0x68 (expected 0x68)[0m
+[0;32mI (676) MPU6050: MPU6050 connection test passed[0m
+[0;32mI (676) MAIN: Connecting to WiFi...[0m
+[0;32mI (686) wifi:wifi driver task: 3ffc0814, prio:23, stack:6656, core=0[0m
+[0;32mI (696) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (696) wifi:wifi certification version: v7.0[0m
+[0;32mI (696) wifi:config NVS flash: enabled[0m
+[0;32mI (696) wifi:config nano formatting: disabled[0m
+[0;32mI (706) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (706) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (716) wifi:Init management short buffer num: 32[0m
+[0;32mI (716) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (716) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (726) wifi:Init static rx buffer num: 10[0m
+[0;32mI (726) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (736) wifi_init: rx ba win: 6[0m
+[0;32mI (736) wifi_init: accept mbox: 6[0m
+[0;32mI (736) wifi_init: tcpip mbox: 32[0m
+[0;32mI (746) wifi_init: udp mbox: 6[0m
+[0;32mI (746) wifi_init: tcp mbox: 6[0m
+[0;32mI (746) wifi_init: tcp tx win: 5760[0m
+[0;32mI (746) wifi_init: tcp rx win: 5760[0m
+[0;32mI (756) wifi_init: tcp mss: 1440[0m
+[0;32mI (756) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (756) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (766) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (856) wifi:mode : sta (94:54:c5:75:64:28)[0m
+[0;32mI (856) wifi:enable tsf[0m
+[0;32mI (856) MAIN: wifi_init_sta finished.[0m
+[0;32mI (876) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (876) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (886) wifi:state: auth -> init (0x1c0)[0m
+[0;32mI (906) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (906) MAIN: Retry to connect to the AP[0m
+[0;32mI (906) MAIN: Connect to the AP fail[0m
+[0;32mI (3326) MAIN: Retry to connect to the AP[0m
+[0;32mI (3326) MAIN: Connect to the AP fail[0m
+[0;32mI (3326) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (3336) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (3356) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (3386) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (3416) wifi:connected with Ce4, aid = 6, channel 11, BW20, bssid = e6:10:26:dd:90:8c[0m
+[0;32mI (3416) wifi:security: WPA2-PSK, phy: bgn, rssi: -43[0m
+[0;32mI (3416) wifi:pm start, type: 1[0m
+
+[0;32mI (3416) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (3436) wifi:<ba-add>idx:0 (ifx:0, e6:10:26:dd:90:8c), tid:0, ssn:0, winSize:64[0m
+[0;32mI (3476) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us[0m
+[0;32mI (3476) wifi:AP's beacon interval = 102400 us, DTIM period = 2[0m
+[0;32mI (4456) esp_netif_handlers: sta ip: 10.175.132.174, mask: 255.255.255.0, gw: 10.175.132.221[0m
+[0;32mI (4456) MAIN: Got IP:10.175.132.174[0m
+[0;32mI (4456) MAIN: Connected to AP SSID:Ce4[0m
+[0;32mI (4456) MAIN: Connecting to ws://10.175.132.216:8765...[0m
+[0;32mI (4466) websocket_client: Started[0m
+[0;32mI (4736) MAIN: ✅ WEBSOCKET_EVENT_CONNECTED - Ready to send data![0m
+[0;32mI (6466) MAIN: Starting MPU6050 data streaming...[0m
+[0;32mI (6466) main_task: Returned from app_main()[0m
+[0;32mI (6466) MAIN: MPU6050 Data #0:[0m
+[0;32mI (6466) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (6466) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (6476) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (6476) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (7406) MAIN:   -> Sent 164 bytes to server[0m
+[0;32mI (7426) MAIN: MPU6050 Data #25:[0m
+[0;32mI (7426) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (7426) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (7426) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (7426) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (8286) MAIN:   -> Sent 164 bytes to server[0m
+[0;32mI (8306) MAIN: MPU6050 Data #50:[0m
+[0;32mI (8306) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (8306) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (8306) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (8306) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[1;31mE (8706) MPU6050: Failed to read sensor data[0m
+[1;31mE (8706) MAIN: Failed to read MPU6050 data[0m
+[0;32mI (8856) MAIN:   -> Sent 164 bytes to server[0m
+[0;32mI (8876) MAIN: MPU6050 Data #75:[0m
+[0;32mI (8876) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (8876) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (8876) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (8876) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (9366) MAIN:   -> Sent 164 bytes to server[0m
+[0;32mI (9386) MAIN: MPU6050 Data #100:[0m
+[0;32mI (9386) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (9386) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (9386) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (9386) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (9886) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (9906) MAIN: MPU6050 Data #125:[0m
+[0;32mI (9906) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (9906) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (9906) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (9906) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (10396) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (10416) MAIN: MPU6050 Data #150:[0m
+[0;32mI (10416) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (10416) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (10416) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (10416) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (10906) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (10926) MAIN: MPU6050 Data #175:[0m
+[0;32mI (10926) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (10926) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (10926) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (10926) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[1;31mE (11176) MPU6050: Failed to read sensor data[0m
+[1;31mE (11176) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11196) MPU6050: Failed to read sensor data[0m
+[1;31mE (11196) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11216) MPU6050: Failed to read sensor data[0m
+[1;31mE (11216) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11236) MPU6050: Failed to read sensor data[0m
+[1;31mE (11236) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11256) MPU6050: Failed to read sensor data[0m
+[1;31mE (11256) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11276) MPU6050: Failed to read sensor data[0m
+[1;31mE (11276) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11296) MPU6050: Failed to read sensor data[0m
+[1;31mE (11296) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11316) MPU6050: Failed to read sensor data[0m
+[1;31mE (11316) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11336) MPU6050: Failed to read sensor data[0m
+[1;31mE (11336) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11356) MPU6050: Failed to read sensor data[0m
+[1;31mE (11356) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11376) MPU6050: Failed to read sensor data[0m
+[1;31mE (11376) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11396) MPU6050: Failed to read sensor data[0m
+[1;31mE (11396) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11416) MPU6050: Failed to read sensor data[0m
+[1;31mE (11416) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11436) MPU6050: Failed to read sensor data[0m
+[1;31mE (11436) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11456) MPU6050: Failed to read sensor data[0m
+[1;31mE (11456) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11476) MPU6050: Failed to read sensor data[0m
+[1;31mE (11476) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11496) MPU6050: Failed to read sensor data[0m
+[1;31mE (11496) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11516) MPU6050: Failed to read sensor data[0m
+[1;31mE (11516) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11536) MPU6050: Failed to read sensor data[0m
+[1;31mE (11536) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11556) MPU6050: Failed to read sensor data[0m
+[1;31mE (11556) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11576) MPU6050: Failed to read sensor data[0m
+[1;31mE (11576) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11596) MPU6050: Failed to read sensor data[0m
+[1;31mE (11596) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11616) MPU6050: Failed to read sensor data[0m
+[1;31mE (11616) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11636) MPU6050: Failed to read sensor data[0m
+[1;31mE (11636) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11656) MPU6050: Failed to read sensor data[0m
+[1;31mE (11656) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11676) MPU6050: Failed to read sensor data[0m
+[1;31mE (11676) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11696) MPU6050: Failed to read sensor data[0m
+[1;31mE (11696) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11716) MPU6050: Failed to read sensor data[0m
+[1;31mE (11716) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11736) MPU6050: Failed to read sensor data[0m
+[1;31mE (11736) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11756) MPU6050: Failed to read sensor data[0m
+[1;31mE (11756) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11776) MPU6050: Failed to read sensor data[0m
+[1;31mE (11776) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11796) MPU6050: Failed to read sensor data[0m
+[1;31mE (11796) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11816) MPU6050: Failed to read sensor data[0m
+[1;31mE (11816) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11836) MPU6050: Failed to read sensor data[0m
+[1;31mE (11836) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11856) MPU6050: Failed to read sensor data[0m
+[1;31mE (11856) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11876) MPU6050: Failed to read sensor data[0m
+[1;31mE (11876) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (11896) MPU6050: Failed to read sensor data[0m
+[1;31mE (11896) MAIN: Failed to read MPU6050 data[0m
+[0;32mI (12166) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (12186) MAIN: MPU6050 Data #200:[0m
+[0;32mI (12186) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (12186) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (12186) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (12186) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (18756) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (18776) MAIN: MPU6050 Data #225:[0m
+[0;32mI (18776) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (18776) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (18776) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (18776) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (18956) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (18956) MAIN: Received: [0m
+[1;31mE (19126) MPU6050: Failed to read sensor data[0m
+[1;31mE (19126) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (19146) MPU6050: Failed to read sensor data[0m
+[1;31mE (19146) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (19166) MPU6050: Failed to read sensor data[0m
+[1;31mE (19166) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (19186) MPU6050: Failed to read sensor data[0m
+[1;31mE (19186) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (19206) MPU6050: Failed to read sensor data[0m
+[1;31mE (19206) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (19386) MPU6050: Failed to read sensor data[0m
+[1;31mE (19386) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (19406) MPU6050: Failed to read sensor data[0m
+[1;31mE (19406) MAIN: Failed to read MPU6050 data[0m
+[0;32mI (19546) MAIN:   -> Sent 165 bytes to server[0m
+[1;31mE (19566) MPU6050: Failed to read sensor data[0m
+[1;31mE (19566) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (19586) MPU6050: Failed to read sensor data[0m
+[1;31mE (19586) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (19606) MPU6050: Failed to read sensor data[0m
+[1;31mE (19606) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (19626) MPU6050: Failed to read sensor data[0m
+[1;31mE (19626) MAIN: Failed to read MPU6050 data[0m
+[0;32mI (19646) MAIN: MPU6050 Data #250:[0m
+[0;32mI (19646) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (19646) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (19646) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (19646) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (20406) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (20426) MAIN: MPU6050 Data #275:[0m
+[0;32mI (20426) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (20426) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (20426) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (20426) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (21686) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (21706) MAIN: MPU6050 Data #300:[0m
+[0;32mI (21706) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (21706) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (21706) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (21706) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (22216) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (22236) MAIN: MPU6050 Data #325:[0m
+[0;32mI (22236) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (22236) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (22236) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (22236) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (22726) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (22746) MAIN: MPU6050 Data #350:[0m
+[0;32mI (22746) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (22746) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (22746) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (22746) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (23236) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (23256) MAIN: MPU6050 Data #375:[0m
+[0;32mI (23256) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (23256) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (23256) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (23256) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (23746) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (23766) MAIN: MPU6050 Data #400:[0m
+[0;32mI (23766) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (23766) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (23766) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (23766) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (24256) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (24276) MAIN: MPU6050 Data #425:[0m
+[0;32mI (24276) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (24276) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (24276) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (24276) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (24766) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (24786) MAIN: MPU6050 Data #450:[0m
+[0;32mI (24786) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (24786) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (24786) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (24786) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (24886) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (24886) MAIN: Received: �&[0m
+[0;32mI (25276) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (25296) MAIN: MPU6050 Data #475:[0m
+[0;32mI (25296) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (25296) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (25296) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (25296) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (25786) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (25806) MAIN: MPU6050 Data #500:[0m
+[0;32mI (25806) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (25806) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (25806) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (25806) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (26306) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (26326) MAIN: MPU6050 Data #525:[0m
+[0;32mI (26326) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (26326) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (26326) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (26326) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (26816) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (26836) MAIN: MPU6050 Data #550:[0m
+[0;32mI (26836) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (26836) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (26836) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (26836) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (27326) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (27346) MAIN: MPU6050 Data #575:[0m
+[0;32mI (27346) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (27346) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (27346) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (27346) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (27836) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (27856) MAIN: MPU6050 Data #600:[0m
+[0;32mI (27856) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (27856) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (27856) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (27856) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (28346) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (28366) MAIN: MPU6050 Data #625:[0m
+[0;32mI (28366) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (28366) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (28366) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (28366) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (28856) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (28876) MAIN: MPU6050 Data #650:[0m
+[0;32mI (28876) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (28876) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (28876) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (28876) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (29366) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (29386) MAIN: MPU6050 Data #675:[0m
+[0;32mI (29386) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (29386) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (29386) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (29386) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (29876) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (29896) MAIN: MPU6050 Data #700:[0m
+[0;32mI (29896) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (29896) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (29896) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (29896) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (30386) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (30406) MAIN: MPU6050 Data #725:[0m
+[0;32mI (30406) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (30406) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (30406) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (30406) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (30896) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (30916) MAIN: MPU6050 Data #750:[0m
+[0;32mI (30916) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (30916) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (30916) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (30916) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (31406) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (31426) MAIN: MPU6050 Data #775:[0m
+[0;32mI (31426) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (31426) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (31426) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (31426) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (31926) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (31946) MAIN: MPU6050 Data #800:[0m
+[0;32mI (31946) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (31946) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (31946) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (31946) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (32436) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (32456) MAIN: MPU6050 Data #825:[0m
+[0;32mI (32456) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (32456) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (32456) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (32456) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (32946) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (32966) MAIN: MPU6050 Data #850:[0m
+[0;32mI (32966) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (32966) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (32966) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (32966) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (33456) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (33476) MAIN: MPU6050 Data #875:[0m
+[0;32mI (33476) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (33476) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (33476) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (33476) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (33966) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (33986) MAIN: MPU6050 Data #900:[0m
+[0;32mI (33986) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (33986) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (33986) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (33986) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (34476) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (34496) MAIN: MPU6050 Data #925:[0m
+[0;32mI (34496) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (34496) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (34496) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (34496) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (34996) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (34996) MAIN: Received: [0m
+[0;32mI (34996) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (35016) MAIN: MPU6050 Data #950:[0m
+[0;32mI (35016) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (35016) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (35016) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (35016) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (35506) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (35526) MAIN: MPU6050 Data #975:[0m
+[0;32mI (35526) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (35526) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (35526) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (35526) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (36016) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (36036) MAIN: MPU6050 Data #1000:[0m
+[0;32mI (36036) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (36036) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (36036) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (36036) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (36526) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (36546) MAIN: MPU6050 Data #1025:[0m
+[0;32mI (36546) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (36546) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (36546) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (36546) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (37036) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (37056) MAIN: MPU6050 Data #1050:[0m
+[0;32mI (37056) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (37056) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (37056) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (37056) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (37546) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (37566) MAIN: MPU6050 Data #1075:[0m
+[0;32mI (37566) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (37566) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (37566) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (37566) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (38056) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (38076) MAIN: MPU6050 Data #1100:[0m
+[0;32mI (38076) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (38076) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (38076) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (38076) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (38566) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (38586) MAIN: MPU6050 Data #1125:[0m
+[0;32mI (38586) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (38586) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (38586) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (38586) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (39076) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (39096) MAIN: MPU6050 Data #1150:[0m
+[0;32mI (39096) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (39096) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (39096) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (39096) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (39586) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (39606) MAIN: MPU6050 Data #1175:[0m
+[0;32mI (39606) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (39606) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (39606) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (39606) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (40106) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (40126) MAIN: MPU6050 Data #1200:[0m
+[0;32mI (40126) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (40126) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (40126) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (40126) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (40616) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (40636) MAIN: MPU6050 Data #1225:[0m
+[0;32mI (40636) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (40636) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (40636) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (40636) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (41126) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (41146) MAIN: MPU6050 Data #1250:[0m
+[0;32mI (41146) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (41146) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (41146) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (41146) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (41636) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (41656) MAIN: MPU6050 Data #1275:[0m
+[0;32mI (41656) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (41656) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (41656) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (41656) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (42156) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (42176) MAIN: MPU6050 Data #1300:[0m
+[0;32mI (42176) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (42176) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (42176) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (42176) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (42676) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (42696) MAIN: MPU6050 Data #1325:[0m
+[0;32mI (42696) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (42696) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (42696) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (42696) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (43186) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (43206) MAIN: MPU6050 Data #1350:[0m
+[0;32mI (43206) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (43206) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (43206) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (43206) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (43696) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (43716) MAIN: MPU6050 Data #1375:[0m
+[0;32mI (43716) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (43716) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (43716) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (43716) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (44206) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (44226) MAIN: MPU6050 Data #1400:[0m
+[0;32mI (44226) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (44226) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (44226) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (44226) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (44966) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (44966) MAIN: Received: �z�T[0m
+[0;32mI (45196) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (45216) MAIN: MPU6050 Data #1425:[0m
+[0;32mI (45216) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (45216) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (45216) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (45216) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (45956) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (45976) MAIN: MPU6050 Data #1450:[0m
+[0;32mI (45976) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (45976) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (45976) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (45976) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (47016) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (47036) MAIN: MPU6050 Data #1475:[0m
+[0;32mI (47036) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (47036) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (47036) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (47036) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (47526) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (47546) MAIN: MPU6050 Data #1500:[0m
+[0;32mI (47546) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (47546) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (47546) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (47546) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (48036) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (48056) MAIN: MPU6050 Data #1525:[0m
+[0;32mI (48056) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (48056) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (48056) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (48056) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (48546) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (48566) MAIN: MPU6050 Data #1550:[0m
+[0;32mI (48566) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (48566) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (48566) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (48566) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (49056) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (49076) MAIN: MPU6050 Data #1575:[0m
+[0;32mI (49076) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (49076) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (49076) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (49076) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (50046) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (50066) MAIN: MPU6050 Data #1600:[0m
+[0;32mI (50066) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (50066) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (50066) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (50066) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (50576) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (50596) MAIN: MPU6050 Data #1625:[0m
+[0;32mI (50596) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (50596) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (50596) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (50596) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (51086) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (51106) MAIN: MPU6050 Data #1650:[0m
+[0;32mI (51106) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (51106) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (51106) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (51106) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (51736) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (51756) MAIN: MPU6050 Data #1675:[0m
+[0;32mI (51756) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (51756) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (51756) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (51756) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (52266) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (52286) MAIN: MPU6050 Data #1700:[0m
+[0;32mI (52286) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (52286) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (52286) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (52286) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (52776) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (52796) MAIN: MPU6050 Data #1725:[0m
+[0;32mI (52796) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (52796) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (52796) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (52796) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (53306) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (53326) MAIN: MPU6050 Data #1750:[0m
+[0;32mI (53326) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (53326) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (53326) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (53326) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (53816) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (53836) MAIN: MPU6050 Data #1775:[0m
+[0;32mI (53836) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (53836) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (53836) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (53836) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (54326) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (54346) MAIN: MPU6050 Data #1800:[0m
+[0;32mI (54346) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (54346) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (54346) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (54346) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (54836) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (54856) MAIN: MPU6050 Data #1825:[0m
+[0;32mI (54856) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (54856) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (54856) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (54856) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (55196) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (55196) MAIN: Received: [0m
+[1;31mE (55226) MPU6050: Failed to read sensor data[0m
+[1;31mE (55226) MAIN: Failed to read MPU6050 data[0m
+[0;32mI (55366) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (55386) MAIN: MPU6050 Data #1850:[0m
+[0;32mI (55386) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (55386) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (55386) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (55386) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[1;31mE (55756) MPU6050: Failed to read sensor data[0m
+[1;31mE (55756) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (55776) MPU6050: Failed to read sensor data[0m
+[1;31mE (55776) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (55796) MPU6050: Failed to read sensor data[0m
+[1;31mE (55796) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (55816) MPU6050: Failed to read sensor data[0m
+[1;31mE (55816) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (55836) MPU6050: Failed to read sensor data[0m
+[1;31mE (55836) MAIN: Failed to read MPU6050 data[0m
+[0;32mI (55976) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (55996) MAIN: MPU6050 Data #1875:[0m
+[0;32mI (55996) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (55996) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (55996) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (55996) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (56486) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (56506) MAIN: MPU6050 Data #1900:[0m
+[0;32mI (56506) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (56506) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (56506) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (56506) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (56996) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (57016) MAIN: MPU6050 Data #1925:[0m
+[0;32mI (57016) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (57016) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (57016) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (57016) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (57506) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (57526) MAIN: MPU6050 Data #1950:[0m
+[0;32mI (57526) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (57526) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (57526) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (57526) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[1;31mE (57676) MPU6050: Failed to read sensor data[0m
+[1;31mE (57676) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (57816) MPU6050: Failed to read sensor data[0m
+[1;31mE (57816) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (57896) MPU6050: Failed to read sensor data[0m
+[1;31mE (57896) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (57916) MPU6050: Failed to read sensor data[0m
+[1;31mE (57916) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (57936) MPU6050: Failed to read sensor data[0m
+[1;31mE (57936) MAIN: Failed to read MPU6050 data[0m
+[0;32mI (58116) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (58136) MAIN: MPU6050 Data #1975:[0m
+[0;32mI (58136) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (58136) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (58136) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (58136) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (58626) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (58646) MAIN: MPU6050 Data #2000:[0m
+[0;32mI (58646) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (58646) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (58646) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (58646) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (59136) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (59156) MAIN: MPU6050 Data #2025:[0m
+[0;32mI (59156) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (59156) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (59156) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (59156) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (59646) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (59666) MAIN: MPU6050 Data #2050:[0m
+[0;32mI (59666) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (59666) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (59666) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (59666) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (60156) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (60176) MAIN: MPU6050 Data #2075:[0m
+[0;32mI (60176) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (60176) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (60176) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (60176) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (60666) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (60686) MAIN: MPU6050 Data #2100:[0m
+[0;32mI (60686) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (60686) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (60686) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (60686) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[1;31mE (61076) MPU6050: Failed to read sensor data[0m
+[1;31mE (61076) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61096) MPU6050: Failed to read sensor data[0m
+[1;31mE (61096) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61116) MPU6050: Failed to read sensor data[0m
+[1;31mE (61116) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61136) MPU6050: Failed to read sensor data[0m
+[1;31mE (61136) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61156) MPU6050: Failed to read sensor data[0m
+[1;31mE (61156) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61176) MPU6050: Failed to read sensor data[0m
+[1;31mE (61176) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61196) MPU6050: Failed to read sensor data[0m
+[1;31mE (61196) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61216) MPU6050: Failed to read sensor data[0m
+[1;31mE (61216) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61236) MPU6050: Failed to read sensor data[0m
+[1;31mE (61236) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61256) MPU6050: Failed to read sensor data[0m
+[1;31mE (61256) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61276) MPU6050: Failed to read sensor data[0m
+[1;31mE (61276) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61296) MPU6050: Failed to read sensor data[0m
+[1;31mE (61296) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61316) MPU6050: Failed to read sensor data[0m
+[1;31mE (61316) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61336) MPU6050: Failed to read sensor data[0m
+[1;31mE (61336) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61356) MPU6050: Failed to read sensor data[0m
+[1;31mE (61356) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61376) MPU6050: Failed to read sensor data[0m
+[1;31mE (61376) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61396) MPU6050: Failed to read sensor data[0m
+[1;31mE (61396) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61416) MPU6050: Failed to read sensor data[0m
+[1;31mE (61416) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61436) MPU6050: Failed to read sensor data[0m
+[1;31mE (61436) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61456) MPU6050: Failed to read sensor data[0m
+[1;31mE (61456) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61476) MPU6050: Failed to read sensor data[0m
+[1;31mE (61476) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61496) MPU6050: Failed to read sensor data[0m
+[1;31mE (61496) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61516) MPU6050: Failed to read sensor data[0m
+[1;31mE (61516) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61536) MPU6050: Failed to read sensor data[0m
+[1;31mE (61536) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61556) MPU6050: Failed to read sensor data[0m
+[1;31mE (61556) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61576) MPU6050: Failed to read sensor data[0m
+[1;31mE (61576) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61596) MPU6050: Failed to read sensor data[0m
+[1;31mE (61596) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61616) MPU6050: Failed to read sensor data[0m
+[1;31mE (61616) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61636) MPU6050: Failed to read sensor data[0m
+[1;31mE (61636) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61656) MPU6050: Failed to read sensor data[0m
+[1;31mE (61656) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61676) MPU6050: Failed to read sensor data[0m
+[1;31mE (61676) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61696) MPU6050: Failed to read sensor data[0m
+[1;31mE (61696) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61716) MPU6050: Failed to read sensor data[0m
+[1;31mE (61716) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61736) MPU6050: Failed to read sensor data[0m
+[1;31mE (61736) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61756) MPU6050: Failed to read sensor data[0m
+[1;31mE (61756) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61776) MPU6050: Failed to read sensor data[0m
+[1;31mE (61776) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61796) MPU6050: Failed to read sensor data[0m
+[1;31mE (61796) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61816) MPU6050: Failed to read sensor data[0m
+[1;31mE (61816) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61836) MPU6050: Failed to read sensor data[0m
+[1;31mE (61836) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61856) MPU6050: Failed to read sensor data[0m
+[1;31mE (61856) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61876) MPU6050: Failed to read sensor data[0m
+[1;31mE (61876) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61896) MPU6050: Failed to read sensor data[0m
+[1;31mE (61896) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61916) MPU6050: Failed to read sensor data[0m
+[1;31mE (61916) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61936) MPU6050: Failed to read sensor data[0m
+[1;31mE (61936) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61956) MPU6050: Failed to read sensor data[0m
+[1;31mE (61956) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61976) MPU6050: Failed to read sensor data[0m
+[1;31mE (61976) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (61996) MPU6050: Failed to read sensor data[0m
+[1;31mE (61996) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62016) MPU6050: Failed to read sensor data[0m
+[1;31mE (62016) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62036) MPU6050: Failed to read sensor data[0m
+[1;31mE (62036) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62056) MPU6050: Failed to read sensor data[0m
+[1;31mE (62056) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62076) MPU6050: Failed to read sensor data[0m
+[1;31mE (62076) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62096) MPU6050: Failed to read sensor data[0m
+[1;31mE (62096) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62116) MPU6050: Failed to read sensor data[0m
+[1;31mE (62116) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62136) MPU6050: Failed to read sensor data[0m
+[1;31mE (62136) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62156) MPU6050: Failed to read sensor data[0m
+[1;31mE (62156) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62176) MPU6050: Failed to read sensor data[0m
+[1;31mE (62176) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62196) MPU6050: Failed to read sensor data[0m
+[1;31mE (62196) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62216) MPU6050: Failed to read sensor data[0m
+[1;31mE (62216) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62236) MPU6050: Failed to read sensor data[0m
+[1;31mE (62236) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62256) MPU6050: Failed to read sensor data[0m
+[1;31mE (62256) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62276) MPU6050: Failed to read sensor data[0m
+[1;31mE (62276) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62296) MPU6050: Failed to read sensor data[0m
+[1;31mE (62296) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62316) MPU6050: Failed to read sensor data[0m
+[1;31mE (62316) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62336) MPU6050: Failed to read sensor data[0m
+[1;31mE (62336) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62356) MPU6050: Failed to read sensor data[0m
+[1;31mE (62356) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62376) MPU6050: Failed to read sensor data[0m
+[1;31mE (62376) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62396) MPU6050: Failed to read sensor data[0m
+[1;31mE (62396) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62416) MPU6050: Failed to read sensor data[0m
+[1;31mE (62416) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62436) MPU6050: Failed to read sensor data[0m
+[1;31mE (62436) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62456) MPU6050: Failed to read sensor data[0m
+[1;31mE (62456) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62476) MPU6050: Failed to read sensor data[0m
+[1;31mE (62476) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62496) MPU6050: Failed to read sensor data[0m
+[1;31mE (62496) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62516) MPU6050: Failed to read sensor data[0m
+[1;31mE (62516) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62536) MPU6050: Failed to read sensor data[0m
+[1;31mE (62536) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62556) MPU6050: Failed to read sensor data[0m
+[1;31mE (62556) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62576) MPU6050: Failed to read sensor data[0m
+[1;31mE (62576) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62596) MPU6050: Failed to read sensor data[0m
+[1;31mE (62596) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62616) MPU6050: Failed to read sensor data[0m
+[1;31mE (62616) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62636) MPU6050: Failed to read sensor data[0m
+[1;31mE (62636) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62656) MPU6050: Failed to read sensor data[0m
+[1;31mE (62656) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62676) MPU6050: Failed to read sensor data[0m
+[1;31mE (62676) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62696) MPU6050: Failed to read sensor data[0m
+[1;31mE (62696) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62716) MPU6050: Failed to read sensor data[0m
+[1;31mE (62716) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62736) MPU6050: Failed to read sensor data[0m
+[1;31mE (62736) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62756) MPU6050: Failed to read sensor data[0m
+[1;31mE (62756) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62776) MPU6050: Failed to read sensor data[0m
+[1;31mE (62776) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62796) MPU6050: Failed to read sensor data[0m
+[1;31mE (62796) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62816) MPU6050: Failed to read sensor data[0m
+[1;31mE (62816) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62836) MPU6050: Failed to read sensor data[0m
+[1;31mE (62836) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62856) MPU6050: Failed to read sensor data[0m
+[1;31mE (62856) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62876) MPU6050: Failed to read sensor data[0m
+[1;31mE (62876) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62896) MPU6050: Failed to read sensor data[0m
+[1;31mE (62896) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62916) MPU6050: Failed to read sensor data[0m
+[1;31mE (62916) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62936) MPU6050: Failed to read sensor data[0m
+[1;31mE (62936) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62956) MPU6050: Failed to read sensor data[0m
+[1;31mE (62956) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62976) MPU6050: Failed to read sensor data[0m
+[1;31mE (62976) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (62996) MPU6050: Failed to read sensor data[0m
+[1;31mE (62996) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63016) MPU6050: Failed to read sensor data[0m
+[1;31mE (63016) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63036) MPU6050: Failed to read sensor data[0m
+[1;31mE (63036) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63056) MPU6050: Failed to read sensor data[0m
+[1;31mE (63056) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63076) MPU6050: Failed to read sensor data[0m
+[1;31mE (63076) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63096) MPU6050: Failed to read sensor data[0m
+[1;31mE (63096) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63116) MPU6050: Failed to read sensor data[0m
+[1;31mE (63116) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63136) MPU6050: Failed to read sensor data[0m
+[1;31mE (63136) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63156) MPU6050: Failed to read sensor data[0m
+[1;31mE (63156) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63176) MPU6050: Failed to read sensor data[0m
+[1;31mE (63176) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63196) MPU6050: Failed to read sensor data[0m
+[1;31mE (63196) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63216) MPU6050: Failed to read sensor data[0m
+[1;31mE (63216) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63236) MPU6050: Failed to read sensor data[0m
+[1;31mE (63236) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63256) MPU6050: Failed to read sensor data[0m
+[1;31mE (63256) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63276) MPU6050: Failed to read sensor data[0m
+[1;31mE (63276) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63296) MPU6050: Failed to read sensor data[0m
+[1;31mE (63296) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63316) MPU6050: Failed to read sensor data[0m
+[1;31mE (63316) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63336) MPU6050: Failed to read sensor data[0m
+[1;31mE (63336) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63356) MPU6050: Failed to read sensor data[0m
+[1;31mE (63356) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63376) MPU6050: Failed to read sensor data[0m
+[1;31mE (63376) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63396) MPU6050: Failed to read sensor data[0m
+[1;31mE (63396) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63416) MPU6050: Failed to read sensor data[0m
+[1;31mE (63416) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63436) MPU6050: Failed to read sensor data[0m
+[1;31mE (63436) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63456) MPU6050: Failed to read sensor data[0m
+[1;31mE (63456) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63476) MPU6050: Failed to read sensor data[0m
+[1;31mE (63476) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63496) MPU6050: Failed to read sensor data[0m
+[1;31mE (63496) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63516) MPU6050: Failed to read sensor data[0m
+[1;31mE (63516) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63536) MPU6050: Failed to read sensor data[0m
+[1;31mE (63536) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63556) MPU6050: Failed to read sensor data[0m
+[1;31mE (63556) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63576) MPU6050: Failed to read sensor data[0m
+[1;31mE (63576) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63596) MPU6050: Failed to read sensor data[0m
+[1;31mE (63596) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63616) MPU6050: Failed to read sensor data[0m
+[1;31mE (63616) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63636) MPU6050: Failed to read sensor data[0m
+[1;31mE (63636) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63656) MPU6050: Failed to read sensor data[0m
+[1;31mE (63656) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63676) MPU6050: Failed to read sensor data[0m
+[1;31mE (63676) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63696) MPU6050: Failed to read sensor data[0m
+[1;31mE (63696) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63716) MPU6050: Failed to read sensor data[0m
+[1;31mE (63716) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63736) MPU6050: Failed to read sensor data[0m
+[1;31mE (63736) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63756) MPU6050: Failed to read sensor data[0m
+[1;31mE (63756) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63776) MPU6050: Failed to read sensor data[0m
+[1;31mE (63776) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63796) MPU6050: Failed to read sensor data[0m
+[1;31mE (63796) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63816) MPU6050: Failed to read sensor data[0m
+[1;31mE (63816) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63836) MPU6050: Failed to read sensor data[0m
+[1;31mE (63836) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63856) MPU6050: Failed to read sensor data[0m
+[1;31mE (63856) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63876) MPU6050: Failed to read sensor data[0m
+[1;31mE (63876) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63896) MPU6050: Failed to read sensor data[0m
+[1;31mE (63896) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63916) MPU6050: Failed to read sensor data[0m
+[1;31mE (63916) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63936) MPU6050: Failed to read sensor data[0m
+[1;31mE (63936) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63956) MPU6050: Failed to read sensor data[0m
+[1;31mE (63956) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63976) MPU6050: Failed to read sensor data[0m
+[1;31mE (63976) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (63996) MPU6050: Failed to read sensor data[0m
+[1;31mE (63996) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64016) MPU6050: Failed to read sensor data[0m
+[1;31mE (64016) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64036) MPU6050: Failed to read sensor data[0m
+[1;31mE (64036) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64056) MPU6050: Failed to read sensor data[0m
+[1;31mE (64056) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64076) MPU6050: Failed to read sensor data[0m
+[1;31mE (64076) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64096) MPU6050: Failed to read sensor data[0m
+[1;31mE (64096) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64116) MPU6050: Failed to read sensor data[0m
+[1;31mE (64116) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64136) MPU6050: Failed to read sensor data[0m
+[1;31mE (64136) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64156) MPU6050: Failed to read sensor data[0m
+[1;31mE (64156) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64176) MPU6050: Failed to read sensor data[0m
+[1;31mE (64176) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64196) MPU6050: Failed to read sensor data[0m
+[1;31mE (64196) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64216) MPU6050: Failed to read sensor data[0m
+[1;31mE (64216) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64236) MPU6050: Failed to read sensor data[0m
+[1;31mE (64236) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64256) MPU6050: Failed to read sensor data[0m
+[1;31mE (64256) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64276) MPU6050: Failed to read sensor data[0m
+[1;31mE (64276) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64296) MPU6050: Failed to read sensor data[0m
+[1;31mE (64296) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64316) MPU6050: Failed to read sensor data[0m
+[1;31mE (64316) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64336) MPU6050: Failed to read sensor data[0m
+[1;31mE (64336) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64356) MPU6050: Failed to read sensor data[0m
+[1;31mE (64356) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64376) MPU6050: Failed to read sensor data[0m
+[1;31mE (64376) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64396) MPU6050: Failed to read sensor data[0m
+[1;31mE (64396) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64416) MPU6050: Failed to read sensor data[0m
+[1;31mE (64416) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64436) MPU6050: Failed to read sensor data[0m
+[1;31mE (64436) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64456) MPU6050: Failed to read sensor data[0m
+[1;31mE (64456) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64476) MPU6050: Failed to read sensor data[0m
+[1;31mE (64476) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64496) MPU6050: Failed to read sensor data[0m
+[1;31mE (64496) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64516) MPU6050: Failed to read sensor data[0m
+[1;31mE (64516) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64536) MPU6050: Failed to read sensor data[0m
+[1;31mE (64536) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64556) MPU6050: Failed to read sensor data[0m
+[1;31mE (64556) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64576) MPU6050: Failed to read sensor data[0m
+[1;31mE (64576) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64596) MPU6050: Failed to read sensor data[0m
+[1;31mE (64596) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64616) MPU6050: Failed to read sensor data[0m
+[1;31mE (64616) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64636) MPU6050: Failed to read sensor data[0m
+[1;31mE (64636) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64656) MPU6050: Failed to read sensor data[0m
+[1;31mE (64656) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64676) MPU6050: Failed to read sensor data[0m
+[1;31mE (64676) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64696) MPU6050: Failed to read sensor data[0m
+[1;31mE (64696) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64716) MPU6050: Failed to read sensor data[0m
+[1;31mE (64716) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64736) MPU6050: Failed to read sensor data[0m
+[1;31mE (64736) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64756) MPU6050: Failed to read sensor data[0m
+[1;31mE (64756) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64776) MPU6050: Failed to read sensor data[0m
+[1;31mE (64776) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64796) MPU6050: Failed to read sensor data[0m
+[1;31mE (64796) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64816) MPU6050: Failed to read sensor data[0m
+[1;31mE (64816) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (64836) MPU6050: Failed to read sensor data[0m
+[1;31mE (64836) MAIN: Failed to read MPU6050 data[0m
+[0;32mI (64956) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (64976) MAIN: MPU6050 Data #2125:[0m
+[0;32mI (64976) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (64976) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (64976) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (64976) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (65036) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (65036) MAIN: Received: �z%g[0m
+[1;31mE (65086) MPU6050: Failed to read sensor data[0m
+[1;31mE (65086) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (65106) MPU6050: Failed to read sensor data[0m
+[1;31mE (65106) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (65126) MPU6050: Failed to read sensor data[0m
+[1;31mE (65126) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (65146) MPU6050: Failed to read sensor data[0m
+[1;31mE (65146) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (65166) MPU6050: Failed to read sensor data[0m
+[1;31mE (65166) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (65186) MPU6050: Failed to read sensor data[0m
+[1;31mE (65186) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (65206) MPU6050: Failed to read sensor data[0m
+[1;31mE (65206) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (65226) MPU6050: Failed to read sensor data[0m
+[1;31mE (65226) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (65246) MPU6050: Failed to read sensor data[0m
+[1;31mE (65246) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (65266) MPU6050: Failed to read sensor data[0m
+[1;31mE (65266) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (65286) MPU6050: Failed to read sensor data[0m
+[1;31mE (65286) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (65306) MPU6050: Failed to read sensor data[0m
+[1;31mE (65306) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (65326) MPU6050: Failed to read sensor data[0m
+[1;31mE (65326) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (65346) MPU6050: Failed to read sensor data[0m
+[1;31mE (65346) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (65366) MPU6050: Failed to read sensor data[0m
+[1;31mE (65366) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (65386) MPU6050: Failed to read sensor data[0m
+[1;31mE (65386) MAIN: Failed to read MPU6050 data[0m
+[0;32mI (65786) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (65806) MAIN: MPU6050 Data #2150:[0m
+[0;32mI (65806) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (65806) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (65806) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (65806) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[1;31mE (65996) MPU6050: Failed to read sensor data[0m
+[1;31mE (65996) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (66016) MPU6050: Failed to read sensor data[0m
+[1;31mE (66016) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (66036) MPU6050: Failed to read sensor data[0m
+[1;31mE (66036) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (66056) MPU6050: Failed to read sensor data[0m
+[1;31mE (66056) MAIN: Failed to read MPU6050 data[0m
+[0;32mI (66716) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (66736) MAIN: MPU6050 Data #2175:[0m
+[0;32mI (66736) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (66736) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (66736) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (66736) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[1;31mE (66826) MPU6050: Failed to read sensor data[0m
+[1;31mE (66826) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (66846) MPU6050: Failed to read sensor data[0m
+[1;31mE (66846) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (66866) MPU6050: Failed to read sensor data[0m
+[1;31mE (66866) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (66886) MPU6050: Failed to read sensor data[0m
+[1;31mE (66886) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (66906) MPU6050: Failed to read sensor data[0m
+[1;31mE (66906) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (66926) MPU6050: Failed to read sensor data[0m
+[1;31mE (66926) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (66946) MPU6050: Failed to read sensor data[0m
+[1;31mE (66946) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (66966) MPU6050: Failed to read sensor data[0m
+[1;31mE (66966) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (66986) MPU6050: Failed to read sensor data[0m
+[1;31mE (66986) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67006) MPU6050: Failed to read sensor data[0m
+[1;31mE (67006) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67026) MPU6050: Failed to read sensor data[0m
+[1;31mE (67026) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67046) MPU6050: Failed to read sensor data[0m
+[1;31mE (67046) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67066) MPU6050: Failed to read sensor data[0m
+[1;31mE (67066) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67086) MPU6050: Failed to read sensor data[0m
+[1;31mE (67086) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67106) MPU6050: Failed to read sensor data[0m
+[1;31mE (67106) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67126) MPU6050: Failed to read sensor data[0m
+[1;31mE (67126) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67146) MPU6050: Failed to read sensor data[0m
+[1;31mE (67146) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67166) MPU6050: Failed to read sensor data[0m
+[1;31mE (67166) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67186) MPU6050: Failed to read sensor data[0m
+[1;31mE (67186) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67206) MPU6050: Failed to read sensor data[0m
+[1;31mE (67206) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67226) MPU6050: Failed to read sensor data[0m
+[1;31mE (67226) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67246) MPU6050: Failed to read sensor data[0m
+[1;31mE (67246) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67266) MPU6050: Failed to read sensor data[0m
+[1;31mE (67266) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67286) MPU6050: Failed to read sensor data[0m
+[1;31mE (67286) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67306) MPU6050: Failed to read sensor data[0m
+[1;31mE (67306) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67326) MPU6050: Failed to read sensor data[0m
+[1;31mE (67326) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67346) MPU6050: Failed to read sensor data[0m
+[1;31mE (67346) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67366) MPU6050: Failed to read sensor data[0m
+[1;31mE (67366) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67386) MPU6050: Failed to read sensor data[0m
+[1;31mE (67386) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67406) MPU6050: Failed to read sensor data[0m
+[1;31mE (67406) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67426) MPU6050: Failed to read sensor data[0m
+[1;31mE (67426) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67446) MPU6050: Failed to read sensor data[0m
+[1;31mE (67446) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67466) MPU6050: Failed to read sensor data[0m
+[1;31mE (67466) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67486) MPU6050: Failed to read sensor data[0m
+[1;31mE (67486) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67506) MPU6050: Failed to read sensor data[0m
+[1;31mE (67506) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67526) MPU6050: Failed to read sensor data[0m
+[1;31mE (67526) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67546) MPU6050: Failed to read sensor data[0m
+[1;31mE (67546) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67566) MPU6050: Failed to read sensor data[0m
+[1;31mE (67566) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67586) MPU6050: Failed to read sensor data[0m
+[1;31mE (67586) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67606) MPU6050: Failed to read sensor data[0m
+[1;31mE (67606) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67626) MPU6050: Failed to read sensor data[0m
+[1;31mE (67626) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67646) MPU6050: Failed to read sensor data[0m
+[1;31mE (67646) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67666) MPU6050: Failed to read sensor data[0m
+[1;31mE (67666) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67686) MPU6050: Failed to read sensor data[0m
+[1;31mE (67686) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67706) MPU6050: Failed to read sensor data[0m
+[1;31mE (67706) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67726) MPU6050: Failed to read sensor data[0m
+[1;31mE (67726) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67746) MPU6050: Failed to read sensor data[0m
+[1;31mE (67746) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (67766) MPU6050: Failed to read sensor data[0m
+[1;31mE (67766) MAIN: Failed to read MPU6050 data[0m
+[0;32mI (68186) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (68206) MAIN: MPU6050 Data #2200:[0m
+[0;32mI (68206) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (68206) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (68206) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (68206) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (68716) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (68736) MAIN: MPU6050 Data #2225:[0m
+[0;32mI (68736) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (68736) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (68736) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (68736) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (69226) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (69246) MAIN: MPU6050 Data #2250:[0m
+[0;32mI (69246) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (69246) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (69246) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (69246) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (69736) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (69756) MAIN: MPU6050 Data #2275:[0m
+[0;32mI (69756) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (69756) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (69756) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (69756) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (70246) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (70266) MAIN: MPU6050 Data #2300:[0m
+[0;32mI (70266) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (70266) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (70266) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (70266) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (86036) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (86036) MAIN: Received: *���[0m
+[0;32mI (86176) MAIN:   -> Sent 166 bytes to server[0m
+[0;32mI (86196) MAIN: MPU6050 Data #2325:[0m
+[0;32mI (86196) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (86196) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (86196) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (86196) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (86226) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (86226) MAIN: Received: [0m
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov  4 2025 22:04:10[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f7fch (129020) map[0m
+[0;32mI (132) esp_image: segment 1: paddr=0002f824 vaddr=3ffb0000 size=007f4h (  2036) load[0m
+[0;32mI (133) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=a0470h (656496) map[0m
+[0;32mI (360) esp_image: segment 3: paddr=000d0498 vaddr=3ffb07f4 size=03758h ( 14168) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000d3bf8 vaddr=40080000 size=1914ch (102732) load[0m
+[0;32mI (406) esp_image: segment 5: paddr=000ecd4c vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (418) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (418) boot: Disabling RNG early entropy source...[0m
+[0;32mI (429) cpu_start: Multicore app[0m
+[0;32mI (437) cpu_start: Pro cpu start user code[0m
+[0;32mI (437) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (437) app_init: Application information:[0m
+[0;32mI (438) app_init: Project name:     mpu6050-tester[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Nov  4 2025 22:04:06[0m
+[0;32mI (450) app_init: ELF file SHA256:  6eb3fc28e...[0m
+[0;32mI (455) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (459) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (462) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (466) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (471) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (477) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (482) heap_init: At 3FFB8628 len 000279D8 (158 KiB): DRAM[0m
+[0;32mI (487) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (492) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (498) heap_init: At 4009914C len 00006EB4 (27 KiB): IRAM[0m
+[0;33mW (504) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig[0m
+[0;32mI (516) spi_flash: detected chip: generic[0m
+[0;32mI (520) spi_flash: flash io: dio[0m
+[0;33mW (523) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (535) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (546) main_task: Started on CPU0[0m
+[0;32mI (556) main_task: Calling app_main()[0m
+[0;32mI (556) MAIN: MPU6050 WebSocket Client Starting...[0m
+[0;32mI (676) MPU6050: MPU6050 initialized successfully[0m
+[0;32mI (676) MPU6050: WHO_AM_I: 0x68 (expected 0x68)[0m
+[0;32mI (676) MPU6050: MPU6050 connection test passed[0m
+[0;32mI (676) MAIN: Connecting to WiFi...[0m
+[0;32mI (686) wifi:wifi driver task: 3ffc0814, prio:23, stack:6656, core=0[0m
+[0;32mI (696) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (696) wifi:wifi certification version: v7.0[0m
+[0;32mI (696) wifi:config NVS flash: enabled[0m
+[0;32mI (696) wifi:config nano formatting: disabled[0m
+[0;32mI (706) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (706) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (716) wifi:Init management short buffer num: 32[0m
+[0;32mI (716) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (716) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (726) wifi:Init static rx buffer num: 10[0m
+[0;32mI (726) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (736) wifi_init: rx ba win: 6[0m
+[0;32mI (736) wifi_init: accept mbox: 6[0m
+[0;32mI (736) wifi_init: tcpip mbox: 32[0m
+[0;32mI (746) wifi_init: udp mbox: 6[0m
+[0;32mI (746) wifi_init: tcp mbox: 6[0m
+[0;32mI (746) wifi_init: tcp tx win: 5760[0m
+[0;32mI (746) wifi_init: tcp rx win: 5760[0m
+[0;32mI (756) wifi_init: tcp mss: 1440[0m
+[0;32mI (756) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (756) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (766) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (856) wifi:mode : sta (94:54:c5:75:64:28)[0m
+[0;32mI (856) wifi:enable tsf[0m
+[0;32mI (856) MAIN: wifi_init_sta finished.[0m
+[0;32mI (866) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (866) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (926) wifi:state: auth -> init (0x1c0)[0m
+[0;32mI (936) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (936) MAIN: Retry to connect to the AP[0m
+[0;32mI (936) MAIN: Connect to the AP fail[0m
+[0;32mI (3356) MAIN: Retry to connect to the AP[0m
+[0;32mI (3356) MAIN: Connect to the AP fail[0m
+[0;32mI (3356) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (3366) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (3436) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (3496) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (3516) wifi:connected with Ce4, aid = 7, channel 11, BW20, bssid = e6:10:26:dd:90:8c[0m
+[0;32mI (3516) wifi:security: WPA2-PSK, phy: bgn, rssi: -41[0m
+[0;32mI (3516) wifi:pm start, type: 1[0m
+
+[0;32mI (3516) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (3546) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us[0m
+[0;32mI (3546) wifi:AP's beacon interval = 102400 us, DTIM period = 2[0m
+[0;32mI (3546) wifi:<ba-add>idx:0 (ifx:0, e6:10:26:dd:90:8c), tid:0, ssn:0, winSize:64[0m
+[0;32mI (4566) esp_netif_handlers: sta ip: 10.175.132.174, mask: 255.255.255.0, gw: 10.175.132.221[0m
+[0;32mI (4566) MAIN: Got IP:10.175.132.174[0m
+[0;32mI (4566) MAIN: Connected to AP SSID:Ce4[0m
+[0;32mI (4566) MAIN: Connecting to ws://10.175.132.216:8765...[0m
+[0;32mI (4576) websocket_client: Started[0m
+[0;32mI (6216) MAIN: ✅ WEBSOCKET_EVENT_CONNECTED - Ready to send data![0m
+[0;32mI (6586) MAIN: Starting MPU6050 data streaming...[0m
+[0;32mI (6586) main_task: Returned from app_main()[0m
+[0;32mI (6586) MAIN: MPU6050 Data #0:[0m
+[0;32mI (6586) MAIN:   Accel: X=0.441 g, Y=-0.148 g, Z=0.687 g[0m
+[0;32mI (6586) MAIN:   Gyro:  X=3.31 °/s, Y=-1.22 °/s, Z=6.05 °/s[0m
+[0;32mI (6596) MAIN:   Temp:  29.45 °C[0m
+[0;32mI (6596) MAIN:   Raw:   AX=3611, AY=-1214, AZ=5631, GX=217, GY=-80, GZ=396[0m
+[0;32mI (8896) MAIN:   -> Sent 186 bytes to server[0m
+[0;32mI (8916) MAIN: MPU6050 Data #25:[0m
+[0;32mI (8916) MAIN:   Accel: X=0.632 g, Y=-0.211 g, Z=0.758 g[0m
+[0;32mI (8916) MAIN:   Gyro:  X=-7.48 °/s, Y=-6.49 °/s, Z=1.21 °/s[0m
+[0;32mI (8916) MAIN:   Temp:  29.66 °C[0m
+[0;32mI (8916) MAIN:   Raw:   AX=5179, AY=-1727, AZ=6212, GX=-490, GY=-425, GZ=79[0m
+[0;32mI (14956) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (14956) MAIN: Received: [0m
+[0;32mI (15056) MAIN:   -> Sent 181 bytes to server[0m
+[0;32mI (15076) MAIN: MPU6050 Data #50:[0m
+[0;32mI (15076) MAIN:   Accel: X=0.561 g, Y=-0.233 g, Z=0.754 g[0m
+[0;32mI (15076) MAIN:   Gyro:  X=7.68 °/s, Y=7.13 °/s, Z=4.15 °/s[0m
+[0;32mI (15076) MAIN:   Temp:  30.22 °C[0m
+[0;32mI (15076) MAIN:   Raw:   AX=4597, AY=-1910, AZ=6179, GX=503, GY=467, GZ=272[0m
+[0;32mI (15576) MAIN:   -> Sent 189 bytes to server[0m
+[0;32mI (15596) MAIN: MPU6050 Data #75:[0m
+[0;32mI (15596) MAIN:   Accel: X=0.819 g, Y=-0.082 g, Z=0.741 g[0m
+[0;32mI (15596) MAIN:   Gyro:  X=-22.72 °/s, Y=-0.75 °/s, Z=-13.24 °/s[0m
+[0;32mI (15596) MAIN:   Temp:  30.27 °C[0m
+[0;32mI (15596) MAIN:   Raw:   AX=6707, AY=-668, AZ=6070, GX=-1488, GY=-49, GZ=-867[0m
+[0;32mI (26476) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (26476) MAIN: Received: Np��[0m
+[0;32mI (26596) MAIN:   -> Sent 181 bytes to server[0m
+[0;32mI (26616) MAIN: MPU6050 Data #100:[0m
+[0;32mI (26616) MAIN:   Accel: X=0.322 g, Y=-0.253 g, Z=0.710 g[0m
+[0;32mI (26616) MAIN:   Gyro:  X=12.09 °/s, Y=13.88 °/s, Z=5.13 °/s[0m
+[0;32mI (26616) MAIN:   Temp:  31.01 °C[0m
+[0;32mI (26616) MAIN:   Raw:   AX=2640, AY=-2075, AZ=5819, GX=792, GY=909, GZ=336[0m
+[0;32mI (26646) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (26646) MAIN: Received: [0m
+[0;32mI (27866) MAIN:   -> Sent 190 bytes to server[0m
+[0;32mI (27886) MAIN: MPU6050 Data #125:[0m
+[0;32mI (27886) MAIN:   Accel: X=0.489 g, Y=-0.053 g, Z=0.706 g[0m
+[0;32mI (27886) MAIN:   Gyro:  X=8.44 °/s, Y=16.72 °/s, Z=5.88 °/s[0m
+[0;32mI (27886) MAIN:   Temp:  31.09 °C[0m
+[0;32mI (27886) MAIN:   Raw:   AX=4006, AY=-433, AZ=5786, GX=553, GY=1095, GZ=385[0m
+[0;32mI (28386) MAIN:   -> Sent 188 bytes to server[0m
+[0;32mI (28406) MAIN: MPU6050 Data #150:[0m
+[0;32mI (28406) MAIN:   Accel: X=0.446 g, Y=-0.096 g, Z=0.579 g[0m
+[0;32mI (28406) MAIN:   Gyro:  X=-10.96 °/s, Y=-9.94 °/s, Z=14.75 °/s[0m
+[0;32mI (28406) MAIN:   Temp:  31.08 °C[0m
+[0;32mI (28406) MAIN:   Raw:   AX=3652, AY=-786, AZ=4743, GX=-718, GY=-651, GZ=966[0m
+[0;32mI (28896) MAIN:   -> Sent 188 bytes to server[0m
+[0;32mI (28916) MAIN: MPU6050 Data #175:[0m
+[0;32mI (28916) MAIN:   Accel: X=0.510 g, Y=-0.175 g, Z=0.933 g[0m
+[0;32mI (28916) MAIN:   Gyro:  X=16.84 °/s, Y=-45.15 °/s, Z=25.22 °/s[0m
+[0;32mI (28916) MAIN:   Temp:  31.10 °C[0m
+[0;32mI (28916) MAIN:   Raw:   AX=4181, AY=-1437, AZ=7645, GX=1103, GY=-2957, GZ=1652[0m
+[0;32mI (29406) MAIN:   -> Sent 190 bytes to server[0m
+[0;32mI (29426) MAIN: MPU6050 Data #200:[0m
+[0;32mI (29426) MAIN:   Accel: X=0.628 g, Y=-0.044 g, Z=0.654 g[0m
+[0;32mI (29426) MAIN:   Gyro:  X=-9.83 °/s, Y=-26.37 °/s, Z=2.99 °/s[0m
+[0;32mI (29426) MAIN:   Temp:  31.11 °C[0m
+[0;32mI (29426) MAIN:   Raw:   AX=5141, AY=-357, AZ=5359, GX=-644, GY=-1727, GZ=196[0m
+[0;32mI (31306) MAIN:   -> Sent 189 bytes to server[0m
+[0;32mI (31326) MAIN: MPU6050 Data #225:[0m
+[0;32mI (31326) MAIN:   Accel: X=0.422 g, Y=0.022 g, Z=0.474 g[0m
+[0;32mI (31326) MAIN:   Gyro:  X=0.49 °/s, Y=12.18 °/s, Z=-10.90 °/s[0m
+[0;32mI (31326) MAIN:   Temp:  31.09 °C[0m
+[0;32mI (31326) MAIN:   Raw:   AX=3454, AY=179, AZ=3883, GX=32, GY=798, GZ=-714[0m
+[0;32mI (32326) MAIN:   -> Sent 187 bytes to server[0m
+[0;32mI (32346) MAIN: MPU6050 Data #250:[0m
+[0;32mI (32346) MAIN:   Accel: X=0.878 g, Y=0.167 g, Z=0.996 g[0m
+[0;32mI (32346) MAIN:   Gyro:  X=43.13 °/s, Y=56.47 °/s, Z=1.11 °/s[0m
+[0;32mI (32346) MAIN:   Temp:  31.09 °C[0m
+[0;32mI (32346) MAIN:   Raw:   AX=7195, AY=1366, AZ=8158, GX=2825, GY=3699, GZ=73[0m
+[0;32mI (33236) MAIN:   -> Sent 189 bytes to server[0m
+[0;32mI (33256) MAIN: MPU6050 Data #275:[0m
+[0;32mI (33256) MAIN:   Accel: X=0.802 g, Y=-0.075 g, Z=0.131 g[0m
+[0;32mI (33256) MAIN:   Gyro:  X=-196.06 °/s, Y=-9.34 °/s, Z=-70.90 °/s[0m
+[0;32mI (33256) MAIN:   Temp:  31.09 °C[0m
+[0;32mI (33256) MAIN:   Raw:   AX=6566, AY=-615, AZ=1073, GX=-12842, GY=-612, GZ=-4644[0m
+[0;32mI (33906) MAIN:   -> Sent 191 bytes to server[0m
+[0;32mI (33926) MAIN: MPU6050 Data #300:[0m
+[0;32mI (33926) MAIN:   Accel: X=0.135 g, Y=-0.134 g, Z=-0.455 g[0m
+[0;32mI (33926) MAIN:   Gyro:  X=-201.48 °/s, Y=72.35 °/s, Z=-96.20 °/s[0m
+[0;32mI (33926) MAIN:   Temp:  31.08 °C[0m
+[0;32mI (33926) MAIN:   Raw:   AX=1107, AY=-1100, AZ=-3728, GX=-13197, GY=4739, GZ=-6301[0m
+[0;32mI (34436) MAIN:   -> Sent 194 bytes to server[0m
+[0;32mI (34456) MAIN: MPU6050 Data #325:[0m
+[0;32mI (34456) MAIN:   Accel: X=0.661 g, Y=0.221 g, Z=1.792 g[0m
+[0;32mI (34456) MAIN:   Gyro:  X=295.40 °/s, Y=-25.24 °/s, Z=92.60 °/s[0m
+[0;32mI (34456) MAIN:   Temp:  31.07 °C[0m
+[0;32mI (34456) MAIN:   Raw:   AX=5411, AY=1811, AZ=14681, GX=19349, GY=-1653, GZ=6065[0m
+[0;32mI (34946) MAIN:   -> Sent 189 bytes to server[0m
+[0;32mI (34966) MAIN: MPU6050 Data #350:[0m
+[0;32mI (34966) MAIN:   Accel: X=0.440 g, Y=0.294 g, Z=0.238 g[0m
+[0;32mI (34966) MAIN:   Gyro:  X=68.40 °/s, Y=79.89 °/s, Z=-35.74 °/s[0m
+[0;32mI (34966) MAIN:   Temp:  31.06 °C[0m
+[0;32mI (34966) MAIN:   Raw:   AX=3602, AY=2409, AZ=1951, GX=4480, GY=5233, GZ=-2341[0m
+[0;32mI (35466) MAIN:   -> Sent 194 bytes to server[0m
+[0;32mI (35486) MAIN: MPU6050 Data #375:[0m
+[0;32mI (35486) MAIN:   Accel: X=-0.637 g, Y=0.356 g, Z=-0.570 g[0m
+[0;32mI (35486) MAIN:   Gyro:  X=-11.71 °/s, Y=137.68 °/s, Z=-29.54 °/s[0m
+[0;32mI (35486) MAIN:   Temp:  31.10 °C[0m
+[0;32mI (35486) MAIN:   Raw:   AX=-5216, AY=2914, AZ=-4670, GX=-767, GY=9018, GZ=-1935[0m
+[0;32mI (36306) MAIN:   -> Sent 192 bytes to server[0m
+[0;32mI (36326) MAIN: MPU6050 Data #400:[0m
+[0;32mI (36326) MAIN:   Accel: X=0.607 g, Y=-0.066 g, Z=0.790 g[0m
+[0;32mI (36326) MAIN:   Gyro:  X=-77.94 °/s, Y=1.68 °/s, Z=26.46 °/s[0m
+[0;32mI (36326) MAIN:   Temp:  31.12 °C[0m
+[0;32mI (36326) MAIN:   Raw:   AX=4974, AY=-540, AZ=6475, GX=-5105, GY=110, GZ=1733[0m
+[0;32mI (38656) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (38676) MAIN: MPU6050 Data #425:[0m
+[0;32mI (38676) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (38676) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (38676) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (38676) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (38866) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (38866) MAIN: Received: [0m
+[0;32mI (41576) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (41596) MAIN: MPU6050 Data #450:[0m
+[0;32mI (41596) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (41596) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (41596) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (41596) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (64676) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (64676) MAIN: Received: ocJ�
+[0;32mI (64776) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (64796) MAIN: MPU6050 Data #475:[0m
+[0;32mI (64796) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (64796) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (64796) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (64796) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (64916) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (64916) MAIN: Received: [0m
+[0;32mI (65286) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (65306) MAIN: MPU6050 Data #500:[0m
+[0;32mI (65306) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (65306) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (65306) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (65306) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (65796) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (65816) MAIN: MPU6050 Data #525:[0m
+[0;32mI (65816) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (65816) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (65816) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (65816) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (66616) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (66616) MAIN: Received: \�>�[0m
+[0;32mI (66676) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (66696) MAIN: MPU6050 Data #550:[0m
+[0;32mI (66696) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (66696) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (66696) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (66696) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (68986) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (69006) MAIN: MPU6050 Data #575:[0m
+[0;32mI (69006) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (69006) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (69006) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (69006) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[1;31mE (78826) MPU6050: Failed to read sensor data[0m
+[1;31mE (78826) MAIN: Failed to read MPU6050 data[0m
+[1;31mE (78846) MPU6050: Failed to read sensor data[0m
+[1;31mE (78846) MAIN: Failed to read MPU6050 data[0m
+[0;32mI (78866) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (78886) MAIN: MPU6050 Data #600:[0m
+[0;32mI (78886) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (78886) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (78886) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (78886) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (86586) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (86586) MAIN: Received: ^��U[0m
+[0;32mI (86596) MAIN: WEBSOCKET_EVENT_DATA[0m
+[0;32mI (86596) MAIN: Received: [0m
+[0;32mI (86806) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (86826) MAIN: MPU6050 Data #625:[0m
+[0;32mI (86826) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (86826) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (86826) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (86826) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (92526) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (92546) MAIN: MPU6050 Data #650:[0m
+[0;32mI (92546) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (92546) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (92546) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (92546) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (93306) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (93326) MAIN: MPU6050 Data #675:[0m
+[0;32mI (93326) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (93326) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (93326) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (93326) MAIN:   Raw:   AX=0, AY=0, AZ=0, GX=0, GY=0, GZ=0[0m
+[0;32mI (96346) MAIN:   -> Sent 165 bytes to server[0m
+[0;32mI (96366) MAIN: MPU6050 Data #700:[0m
+[0;32mI (96366) MAIN:   Accel: X=0.000 g, Y=0.000 g, Z=0.000 g[0m
+[0;32mI (96366) MAIN:   Gyro:  X=0.00 °/s, Y=0.00 °/s, Z=0.00 °/s[0m
+[0;32mI (96366) MAIN:   Temp:  36.53 °C[0m
+[0;32mI (96366) MAIN:   Raw:  

@@ -1,0 +1,2 @@
+source /home/murky/Documents/projects/ece-project/v4/build/bootloader/gdbinit/symbols
+source /home/murky/Documents/projects/ece-project/v4/build/bootloader/gdbinit/connect

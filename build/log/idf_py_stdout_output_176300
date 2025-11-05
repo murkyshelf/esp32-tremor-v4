@@ -1,0 +1,1516 @@
+Command: /home/murky/.espressif/python_env/idf5.5_py3.12_env/bin/python /home/murky/esp/esp-idf/tools/idf_monitor.py -p /dev/ttyUSB0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/murky/Documents/projects/ece-project/v4/build/mpu6050-tester.elf /home/murky/Documents/projects/ece-project/v4/build/bootloader/bootloader.elf -m '/home/murky/.espressif/python_env/idf5.5_py3.12_env/bin/python' '/home/murky/esp/esp-idf/tools/idf.py'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov  4 2025 22:04:10[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f7fch (129020) map[0m
+[0;32mI (132) esp_image: segment 1: paddr=0002f824 vaddr=3ffb0000 size=007f4h (  2036) load[0m
+[0;32mI (133) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=a0470h (656496) map[0m
+[0;32mI (360) esp_image: segment 3: paddr=000d0498 vaddr=3ffb07f4 size=03758h ( 14168) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000d3bf8 vaddr=40080000 size=1914ch (102732) load[0m
+[0;32mI (406) esp_image: segment 5: paddr=000ecd4c vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (418) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (418) boot: Disabling RNG early entropy source...[0m
+[0;32mI (429) cpu_start: Multicore app[0m
+[0;32mI (437) cpu_start: Pro cpu start user code[0m
+[0;32mI (437) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (437) app_init: Application information:[0m
+[0;32mI (438) app_init: Project name:     mpu6050-tester[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Nov  4 2025 22:04:06[0m
+[0;32mI (450) app_init: ELF file SHA256:  6eb3fc28e...[0m
+[0;32mI (455) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (459) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (462) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (466) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (471) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (477) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (482) heap_init: At 3FFB8628 len 000279D8 (158 KiB): DRAM[0m
+[0;32mI (487) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (492) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (498) heap_init: At 4009914C len 00006EB4 (27 KiB): IRAM[0m
+[0;33mW (504) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig[0m
+[0;32mI (516) spi_flash: detected chip: generic[0m
+[0;32mI (520) spi_flash: flash io: dio[0m
+[0;33mW (523) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (535) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (546) main_task: Started on CPU0[0m
+[0;32mI (556) main_task: Calling app_main()[0m
+[0;32mI (556) MAIN: MPU6050 WebSocket Client Starting...[0m
+[0;32mI (676) MPU6050: MPU6050 initialized successfully[0m
+[0;32mI (676) MPU6050: WHO_AM_I: 0x68 (expected 0x68)[0m
+[0;32mI (676) MPU6050: MPU6050 connection test passed[0m
+[0;32mI (676) MAIN: Connecting to WiFi...[0m
+[0;32mI (686) wifi:wifi driver task: 3ffc0814, prio:23, stack:6656, core=0[0m
+[0;32mI (696) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (696) wifi:wifi certification version: v7.0[0m
+[0;32mI (696) wifi:config NVS flash: enabled[0m
+[0;32mI (696) wifi:config nano formatting: disabled[0m
+[0;32mI (706) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (706) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (716) wifi:Init management short buffer num: 32[0m
+[0;32mI (716) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (716) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (726) wifi:Init static rx buffer num: 10[0m
+[0;32mI (726) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (736) wifi_init: rx ba win: 6[0m
+[0;32mI (736) wifi_init: accept mbox: 6[0m
+[0;32mI (736) wifi_init: tcpip mbox: 32[0m
+[0;32mI (746) wifi_init: udp mbox: 6[0m
+[0;32mI (746) wifi_init: tcp mbox: 6[0m
+[0;32mI (746) wifi_init: tcp tx win: 5760[0m
+[0;32mI (746) wifi_init: tcp rx win: 5760[0m
+[0;32mI (756) wifi_init: tcp mss: 1440[0m
+[0;32mI (756) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (756) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (766) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (856) wifi:mode : sta (94:54:c5:75:64:28)[0m
+[0;32mI (856) wifi:enable tsf[0m
+[0;32mI (856) MAIN: wifi_init_sta finished.[0m
+[0;32mI (866) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (866) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (916) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (946) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (966) wifi:connected with Ce4, aid = 3, channel 11, BW20, bssid = e6:10:26:dd:90:8c[0m
+[0;32mI (966) wifi:security: WPA2-PSK, phy: bgn, rssi: -54[0m
+[0;32mI (976) wifi:pm start, type: 1[0m
+
+[0;32mI (976) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (996) wifi:<ba-add>idx:0 (ifx:0, e6:10:26:dd:90:8c), tid:0, ssn:0, winSize:64[0m
+[0;32mI (1056) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us[0m
+[0;32mI (1056) wifi:AP's beacon interval = 102400 us, DTIM period = 2[0m
+[0;32mI (2016) esp_netif_handlers: sta ip: 10.175.132.174, mask: 255.255.255.0, gw: 10.175.132.221[0m
+[0;32mI (2016) MAIN: Got IP:10.175.132.174[0m
+[0;32mI (2016) MAIN: Connected to AP SSID:Ce4[0m
+[0;32mI (2016) MAIN: Connecting to ws://10.175.132.216:8765...[0m
+[0;32mI (2026) websocket_client: Started[0m
+[0;32mI (4026) MAIN: Starting MPU6050 data streaming...[0m
+[0;32mI (4026) main_task: Returned from app_main()[0m
+[0;32mI (4026) MAIN: MPU6050 Data #0:[0m
+[0;32mI (4026) MAIN:   Accel: X=0.063 g, Y=-0.011 g, Z=0.935 g[0m
+[0;32mI (4026) MAIN:   Gyro:  X=-0.90 °/s, Y=0.75 °/s, Z=2.27 °/s[0m
+[0;32mI (4036) MAIN:   Temp:  26.11 °C[0m
+[0;32mI (4036) MAIN:   Raw:   AX=514, AY=-88, AZ=7662, GX=-59, GY=49, GZ=149[0m
+[0;33mW (4526) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (4546) MAIN: MPU6050 Data #25:[0m
+[0;32mI (4546) MAIN:   Accel: X=0.063 g, Y=-0.011 g, Z=0.937 g[0m
+[0;32mI (4546) MAIN:   Gyro:  X=-0.90 °/s, Y=0.75 °/s, Z=2.27 °/s[0m
+[0;32mI (4546) MAIN:   Temp:  26.11 °C[0m
+[0;32mI (4546) MAIN:   Raw:   AX=518, AY=-92, AZ=7673, GX=-59, GY=49, GZ=149[0m
+[0;33mW (5036) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (5056) MAIN: MPU6050 Data #50:[0m
+[0;32mI (5056) MAIN:   Accel: X=0.065 g, Y=-0.011 g, Z=0.937 g[0m
+[0;32mI (5056) MAIN:   Gyro:  X=-0.89 °/s, Y=0.73 °/s, Z=2.29 °/s[0m
+[0;32mI (5056) MAIN:   Temp:  26.11 °C[0m
+[0;32mI (5056) MAIN:   Raw:   AX=535, AY=-93, AZ=7673, GX=-58, GY=48, GZ=150[0m
+[0;33mW (5546) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (5566) MAIN: MPU6050 Data #75:[0m
+[0;32mI (5566) MAIN:   Accel: X=0.068 g, Y=-0.010 g, Z=0.937 g[0m
+[0;32mI (5566) MAIN:   Gyro:  X=-0.90 °/s, Y=0.78 °/s, Z=2.26 °/s[0m
+[0;32mI (5566) MAIN:   Temp:  26.12 °C[0m
+[0;32mI (5566) MAIN:   Raw:   AX=555, AY=-84, AZ=7675, GX=-59, GY=51, GZ=148[0m
+[0;33mW (6056) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (6076) MAIN: MPU6050 Data #100:[0m
+[0;32mI (6076) MAIN:   Accel: X=0.064 g, Y=-0.012 g, Z=0.938 g[0m
+[0;32mI (6076) MAIN:   Gyro:  X=-0.93 °/s, Y=0.75 °/s, Z=2.29 °/s[0m
+[0;32mI (6076) MAIN:   Temp:  26.12 °C[0m
+[0;32mI (6076) MAIN:   Raw:   AX=525, AY=-102, AZ=7687, GX=-61, GY=49, GZ=150[0m
+[0;33mW (6566) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (6586) MAIN: MPU6050 Data #125:[0m
+[0;32mI (6586) MAIN:   Accel: X=0.065 g, Y=-0.009 g, Z=0.939 g[0m
+[0;32mI (6586) MAIN:   Gyro:  X=-0.93 °/s, Y=0.76 °/s, Z=2.31 °/s[0m
+[0;32mI (6586) MAIN:   Temp:  26.13 °C[0m
+[0;32mI (6586) MAIN:   Raw:   AX=530, AY=-73, AZ=7691, GX=-61, GY=50, GZ=151[0m
+[0;33mW (7076) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (7096) MAIN: MPU6050 Data #150:[0m
+[0;32mI (7096) MAIN:   Accel: X=0.065 g, Y=-0.011 g, Z=0.936 g[0m
+[0;32mI (7096) MAIN:   Gyro:  X=-0.95 °/s, Y=0.81 °/s, Z=2.26 °/s[0m
+[0;32mI (7096) MAIN:   Temp:  26.14 °C[0m
+[0;32mI (7096) MAIN:   Raw:   AX=530, AY=-88, AZ=7670, GX=-62, GY=53, GZ=148[0m
+[0;33mW (7586) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (7606) MAIN: MPU6050 Data #175:[0m
+[0;32mI (7606) MAIN:   Accel: X=0.064 g, Y=-0.012 g, Z=0.939 g[0m
+[0;32mI (7606) MAIN:   Gyro:  X=-0.93 °/s, Y=0.73 °/s, Z=2.27 °/s[0m
+[0;32mI (7606) MAIN:   Temp:  26.13 °C[0m
+[0;32mI (7606) MAIN:   Raw:   AX=526, AY=-101, AZ=7690, GX=-61, GY=48, GZ=149[0m
+[0;33mW (8096) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (8116) MAIN: MPU6050 Data #200:[0m
+[0;32mI (8116) MAIN:   Accel: X=0.068 g, Y=-0.012 g, Z=0.936 g[0m
+[0;32mI (8116) MAIN:   Gyro:  X=-0.95 °/s, Y=0.73 °/s, Z=2.23 °/s[0m
+[0;32mI (8116) MAIN:   Temp:  26.15 °C[0m
+[0;32mI (8116) MAIN:   Raw:   AX=554, AY=-97, AZ=7666, GX=-62, GY=48, GZ=146[0m
+[0;33mW (8606) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (8626) MAIN: MPU6050 Data #225:[0m
+[0;32mI (8626) MAIN:   Accel: X=0.068 g, Y=-0.012 g, Z=0.938 g[0m
+[0;32mI (8626) MAIN:   Gyro:  X=-0.92 °/s, Y=0.69 °/s, Z=2.27 °/s[0m
+[0;32mI (8626) MAIN:   Temp:  26.15 °C[0m
+[0;32mI (8626) MAIN:   Raw:   AX=556, AY=-98, AZ=7686, GX=-60, GY=45, GZ=149[0m
+[0;33mW (9116) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (9136) MAIN: MPU6050 Data #250:[0m
+[0;32mI (9136) MAIN:   Accel: X=0.067 g, Y=-0.010 g, Z=0.934 g[0m
+[0;32mI (9136) MAIN:   Gyro:  X=-0.93 °/s, Y=0.72 °/s, Z=2.26 °/s[0m
+[0;32mI (9136) MAIN:   Temp:  26.16 °C[0m
+[0;32mI (9136) MAIN:   Raw:   AX=547, AY=-86, AZ=7653, GX=-61, GY=47, GZ=148[0m
+[0;33mW (9626) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (9646) MAIN: MPU6050 Data #275:[0m
+[0;32mI (9646) MAIN:   Accel: X=0.064 g, Y=-0.011 g, Z=0.939 g[0m
+[0;32mI (9646) MAIN:   Gyro:  X=-0.95 °/s, Y=0.73 °/s, Z=2.21 °/s[0m
+[0;32mI (9646) MAIN:   Temp:  26.17 °C[0m
+[0;32mI (9646) MAIN:   Raw:   AX=527, AY=-88, AZ=7690, GX=-62, GY=48, GZ=145[0m
+[0;33mW (10136) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (10156) MAIN: MPU6050 Data #300:[0m
+[0;32mI (10156) MAIN:   Accel: X=0.067 g, Y=-0.011 g, Z=0.935 g[0m
+[0;32mI (10156) MAIN:   Gyro:  X=-0.93 °/s, Y=0.73 °/s, Z=2.31 °/s[0m
+[0;32mI (10156) MAIN:   Temp:  26.15 °C[0m
+[0;32mI (10156) MAIN:   Raw:   AX=546, AY=-92, AZ=7662, GX=-61, GY=48, GZ=151[0m
+[0;33mW (10646) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (10666) MAIN: MPU6050 Data #325:[0m
+[0;32mI (10666) MAIN:   Accel: X=0.068 g, Y=-0.010 g, Z=0.935 g[0m
+[0;32mI (10666) MAIN:   Gyro:  X=-0.87 °/s, Y=0.72 °/s, Z=2.26 °/s[0m
+[0;32mI (10666) MAIN:   Temp:  26.15 °C[0m
+[0;32mI (10666) MAIN:   Raw:   AX=560, AY=-79, AZ=7662, GX=-57, GY=47, GZ=148[0m
+[0;33mW (11156) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (11176) MAIN: MPU6050 Data #350:[0m
+[0;32mI (11176) MAIN:   Accel: X=0.065 g, Y=-0.009 g, Z=0.939 g[0m
+[0;32mI (11176) MAIN:   Gyro:  X=-0.95 °/s, Y=0.72 °/s, Z=2.31 °/s[0m
+[0;32mI (11176) MAIN:   Temp:  26.15 °C[0m
+[0;32mI (11176) MAIN:   Raw:   AX=534, AY=-72, AZ=7689, GX=-62, GY=47, GZ=151[0m
+[0;33mW (11666) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (11686) MAIN: MPU6050 Data #375:[0m
+[0;32mI (11686) MAIN:   Accel: X=0.064 g, Y=-0.007 g, Z=0.934 g[0m
+[0;32mI (11686) MAIN:   Gyro:  X=-0.96 °/s, Y=0.69 °/s, Z=2.29 °/s[0m
+[0;32mI (11686) MAIN:   Temp:  26.15 °C[0m
+[0;32mI (11686) MAIN:   Raw:   AX=522, AY=-61, AZ=7655, GX=-63, GY=45, GZ=150[0m
+[1;31mE (12036) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (12036) transport_base: Failed to open a new connection: 32774[0m
+[1;31mE (12036) transport_ws: Error connecting to host 10.175.132.216:8765[0m
+[1;31mE (12036) websocket_client: esp_transport_connect() failed with -1, transport_error=ESP_ERR_ESP_TLS_CONNECTION_TIMEOUT, tls_error_code=0, tls_flags=0, esp_ws_handshake_status_code=0, errno=119[0m
+[1;31mE (12056) MAIN: ⚠️  WEBSOCKET_EVENT_ERROR - Connection issue detected[0m
+[0;32mI (12056) websocket_client: Reconnect after 10000 ms[0m
+[0;33mW (12066) MAIN: ❌ WEBSOCKET_EVENT_DISCONNECTED - Attempting to reconnect...[0m
+[0;33mW (12196) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (12216) MAIN: MPU6050 Data #400:[0m
+[0;32mI (12216) MAIN:   Accel: X=0.062 g, Y=-0.009 g, Z=0.938 g[0m
+[0;32mI (12216) MAIN:   Gyro:  X=-0.90 °/s, Y=0.75 °/s, Z=2.24 °/s[0m
+[0;32mI (12216) MAIN:   Temp:  26.17 °C[0m
+[0;32mI (12216) MAIN:   Raw:   AX=507, AY=-70, AZ=7681, GX=-59, GY=49, GZ=147[0m
+[0;33mW (12706) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (12726) MAIN: MPU6050 Data #425:[0m
+[0;32mI (12726) MAIN:   Accel: X=0.065 g, Y=-0.016 g, Z=0.934 g[0m
+[0;32mI (12726) MAIN:   Gyro:  X=-0.89 °/s, Y=0.64 °/s, Z=2.27 °/s[0m
+[0;32mI (12726) MAIN:   Temp:  26.17 °C[0m
+[0;32mI (12726) MAIN:   Raw:   AX=533, AY=-133, AZ=7650, GX=-58, GY=42, GZ=149[0m
+[0;33mW (13216) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (13236) MAIN: MPU6050 Data #450:[0m
+[0;32mI (13236) MAIN:   Accel: X=0.065 g, Y=-0.012 g, Z=0.942 g[0m
+[0;32mI (13236) MAIN:   Gyro:  X=-0.95 °/s, Y=0.70 °/s, Z=2.21 °/s[0m
+[0;32mI (13236) MAIN:   Temp:  26.17 °C[0m
+[0;32mI (13236) MAIN:   Raw:   AX=529, AY=-99, AZ=7715, GX=-62, GY=46, GZ=145[0m
+[0;33mW (13726) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (13746) MAIN: MPU6050 Data #475:[0m
+[0;32mI (13746) MAIN:   Accel: X=0.065 g, Y=-0.012 g, Z=0.936 g[0m
+[0;32mI (13746) MAIN:   Gyro:  X=-0.99 °/s, Y=0.69 °/s, Z=2.32 °/s[0m
+[0;32mI (13746) MAIN:   Temp:  26.18 °C[0m
+[0;32mI (13746) MAIN:   Raw:   AX=535, AY=-99, AZ=7667, GX=-65, GY=45, GZ=152[0m
+[0;33mW (14236) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (14256) MAIN: MPU6050 Data #500:[0m
+[0;32mI (14256) MAIN:   Accel: X=0.064 g, Y=-0.012 g, Z=0.939 g[0m
+[0;32mI (14256) MAIN:   Gyro:  X=-0.93 °/s, Y=0.73 °/s, Z=2.29 °/s[0m
+[0;32mI (14256) MAIN:   Temp:  26.20 °C[0m
+[0;32mI (14256) MAIN:   Raw:   AX=526, AY=-100, AZ=7690, GX=-61, GY=48, GZ=150[0m
+[0;33mW (14746) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (14766) MAIN: MPU6050 Data #525:[0m
+[0;32mI (14766) MAIN:   Accel: X=0.063 g, Y=-0.007 g, Z=0.955 g[0m
+[0;32mI (14766) MAIN:   Gyro:  X=-1.11 °/s, Y=0.75 °/s, Z=2.38 °/s[0m
+[0;32mI (14766) MAIN:   Temp:  26.18 °C[0m
+[0;32mI (14766) MAIN:   Raw:   AX=520, AY=-61, AZ=7820, GX=-73, GY=49, GZ=156[0m
+[0;33mW (15256) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (15276) MAIN: MPU6050 Data #550:[0m
+[0;32mI (15276) MAIN:   Accel: X=0.061 g, Y=-0.011 g, Z=0.936 g[0m
+[0;32mI (15276) MAIN:   Gyro:  X=-0.98 °/s, Y=0.75 °/s, Z=2.31 °/s[0m
+[0;32mI (15276) MAIN:   Temp:  26.18 °C[0m
+[0;32mI (15276) MAIN:   Raw:   AX=500, AY=-90, AZ=7667, GX=-64, GY=49, GZ=151[0m
+[0;33mW (15766) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (15786) MAIN: MPU6050 Data #575:[0m
+[0;32mI (15786) MAIN:   Accel: X=0.064 g, Y=-0.011 g, Z=0.939 g[0m
+[0;32mI (15786) MAIN:   Gyro:  X=-0.90 °/s, Y=0.75 °/s, Z=2.27 °/s[0m
+[0;32mI (15786) MAIN:   Temp:  26.19 °C[0m
+[0;32mI (15786) MAIN:   Raw:   AX=528, AY=-89, AZ=7693, GX=-59, GY=49, GZ=149[0m
+[0;33mW (16276) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (16296) MAIN: MPU6050 Data #600:[0m
+[0;32mI (16296) MAIN:   Accel: X=0.059 g, Y=-0.012 g, Z=0.942 g[0m
+[0;32mI (16296) MAIN:   Gyro:  X=-1.02 °/s, Y=0.95 °/s, Z=2.31 °/s[0m
+[0;32mI (16296) MAIN:   Temp:  26.20 °C[0m
+[0;32mI (16296) MAIN:   Raw:   AX=486, AY=-100, AZ=7717, GX=-67, GY=62, GZ=151[0m
+[0;33mW (16786) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (16806) MAIN: MPU6050 Data #625:[0m
+[0;32mI (16806) MAIN:   Accel: X=0.061 g, Y=-0.010 g, Z=0.941 g[0m
+[0;32mI (16806) MAIN:   Gyro:  X=-0.92 °/s, Y=0.69 °/s, Z=2.29 °/s[0m
+[0;32mI (16806) MAIN:   Temp:  26.17 °C[0m
+[0;32mI (16806) MAIN:   Raw:   AX=496, AY=-83, AZ=7707, GX=-60, GY=45, GZ=150[0m
+[0;33mW (17296) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (17316) MAIN: MPU6050 Data #650:[0m
+[0;32mI (17316) MAIN:   Accel: X=0.066 g, Y=-0.010 g, Z=0.938 g[0m
+[0;32mI (17316) MAIN:   Gyro:  X=-0.95 °/s, Y=0.75 °/s, Z=2.21 °/s[0m
+[0;32mI (17316) MAIN:   Temp:  26.18 °C[0m
+[0;32mI (17316) MAIN:   Raw:   AX=543, AY=-79, AZ=7684, GX=-62, GY=49, GZ=145[0m
+[0;33mW (17806) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (17826) MAIN: MPU6050 Data #675:[0m
+[0;32mI (17826) MAIN:   Accel: X=0.065 g, Y=-0.013 g, Z=0.938 g[0m
+[0;32mI (17826) MAIN:   Gyro:  X=-0.93 °/s, Y=0.75 °/s, Z=2.31 °/s[0m
+[0;32mI (17826) MAIN:   Temp:  26.17 °C[0m
+[0;32mI (17826) MAIN:   Raw:   AX=533, AY=-109, AZ=7685, GX=-61, GY=49, GZ=151[0m
+[0;33mW (18316) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (18336) MAIN: MPU6050 Data #700:[0m
+[0;32mI (18336) MAIN:   Accel: X=0.063 g, Y=-0.010 g, Z=0.935 g[0m
+[0;32mI (18336) MAIN:   Gyro:  X=-0.90 °/s, Y=0.63 °/s, Z=2.27 °/s[0m
+[0;32mI (18336) MAIN:   Temp:  26.19 °C[0m
+[0;32mI (18336) MAIN:   Raw:   AX=513, AY=-84, AZ=7662, GX=-59, GY=41, GZ=149[0m
+[0;33mW (18826) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (18846) MAIN: MPU6050 Data #725:[0m
+[0;32mI (18846) MAIN:   Accel: X=0.065 g, Y=-0.014 g, Z=0.937 g[0m
+[0;32mI (18846) MAIN:   Gyro:  X=-0.87 °/s, Y=0.70 °/s, Z=2.23 °/s[0m
+[0;32mI (18846) MAIN:   Temp:  26.20 °C[0m
+[0;32mI (18846) MAIN:   Raw:   AX=529, AY=-111, AZ=7675, GX=-57, GY=46, GZ=146[0m
+[0;33mW (19336) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (19356) MAIN: MPU6050 Data #750:[0m
+[0;32mI (19356) MAIN:   Accel: X=0.066 g, Y=-0.010 g, Z=0.939 g[0m
+[0;32mI (19356) MAIN:   Gyro:  X=-0.96 °/s, Y=0.75 °/s, Z=2.31 °/s[0m
+[0;32mI (19356) MAIN:   Temp:  26.20 °C[0m
+[0;32mI (19356) MAIN:   Raw:   AX=537, AY=-80, AZ=7696, GX=-63, GY=49, GZ=151[0m
+[0;33mW (19846) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (19866) MAIN: MPU6050 Data #775:[0m
+[0;32mI (19866) MAIN:   Accel: X=0.064 g, Y=-0.014 g, Z=0.940 g[0m
+[0;32mI (19866) MAIN:   Gyro:  X=-0.90 °/s, Y=0.73 °/s, Z=2.26 °/s[0m
+[0;32mI (19866) MAIN:   Temp:  26.20 °C[0m
+[0;32mI (19866) MAIN:   Raw:   AX=525, AY=-111, AZ=7697, GX=-59, GY=48, GZ=148[0m
+[0;33mW (20356) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (20376) MAIN: MPU6050 Data #800:[0m
+[0;32mI (20376) MAIN:   Accel: X=0.064 g, Y=-0.010 g, Z=0.937 g[0m
+[0;32mI (20376) MAIN:   Gyro:  X=-0.95 °/s, Y=0.70 °/s, Z=2.32 °/s[0m
+[0;32mI (20376) MAIN:   Temp:  26.19 °C[0m
+[0;32mI (20376) MAIN:   Raw:   AX=522, AY=-80, AZ=7677, GX=-62, GY=46, GZ=152[0m
+[0;33mW (20866) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (20886) MAIN: MPU6050 Data #825:[0m
+[0;32mI (20886) MAIN:   Accel: X=0.064 g, Y=-0.010 g, Z=0.935 g[0m
+[0;32mI (20886) MAIN:   Gyro:  X=-0.93 °/s, Y=0.81 °/s, Z=2.24 °/s[0m
+[0;32mI (20886) MAIN:   Temp:  26.21 °C[0m
+[0;32mI (20886) MAIN:   Raw:   AX=525, AY=-85, AZ=7660, GX=-61, GY=53, GZ=147[0m
+[0;33mW (21376) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (21396) MAIN: MPU6050 Data #850:[0m
+[0;32mI (21396) MAIN:   Accel: X=0.065 g, Y=-0.013 g, Z=0.935 g[0m
+[0;32mI (21396) MAIN:   Gyro:  X=-0.95 °/s, Y=0.67 °/s, Z=2.26 °/s[0m
+[0;32mI (21396) MAIN:   Temp:  26.23 °C[0m
+[0;32mI (21396) MAIN:   Raw:   AX=530, AY=-110, AZ=7657, GX=-62, GY=44, GZ=148[0m
+[0;33mW (21886) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (21906) MAIN: MPU6050 Data #875:[0m
+[0;32mI (21906) MAIN:   Accel: X=0.064 g, Y=-0.012 g, Z=0.944 g[0m
+[0;32mI (21906) MAIN:   Gyro:  X=-0.92 °/s, Y=0.79 °/s, Z=2.35 °/s[0m
+[0;32mI (21906) MAIN:   Temp:  26.20 °C[0m
+[0;32mI (21906) MAIN:   Raw:   AX=521, AY=-101, AZ=7735, GX=-60, GY=52, GZ=154[0m
+[0;33mW (22396) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (22416) MAIN: MPU6050 Data #900:[0m
+[0;32mI (22416) MAIN:   Accel: X=0.062 g, Y=-0.012 g, Z=0.933 g[0m
+[0;32mI (22416) MAIN:   Gyro:  X=-0.90 °/s, Y=0.70 °/s, Z=2.29 °/s[0m
+[0;32mI (22416) MAIN:   Temp:  26.20 °C[0m
+[0;32mI (22416) MAIN:   Raw:   AX=508, AY=-97, AZ=7646, GX=-59, GY=46, GZ=150[0m
+[0;33mW (22906) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (22926) MAIN: MPU6050 Data #925:[0m
+[0;32mI (22926) MAIN:   Accel: X=0.065 g, Y=-0.014 g, Z=0.940 g[0m
+[0;32mI (22926) MAIN:   Gyro:  X=-0.93 °/s, Y=0.72 °/s, Z=2.27 °/s[0m
+[0;32mI (22926) MAIN:   Temp:  26.21 °C[0m
+[0;32mI (22926) MAIN:   Raw:   AX=534, AY=-113, AZ=7698, GX=-61, GY=47, GZ=149[0m
+[0;33mW (23416) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (23436) MAIN: MPU6050 Data #950:[0m
+[0;32mI (23436) MAIN:   Accel: X=0.063 g, Y=-0.010 g, Z=0.938 g[0m
+[0;32mI (23436) MAIN:   Gyro:  X=-0.93 °/s, Y=0.75 °/s, Z=2.31 °/s[0m
+[0;32mI (23436) MAIN:   Temp:  26.19 °C[0m
+[0;32mI (23436) MAIN:   Raw:   AX=518, AY=-81, AZ=7685, GX=-61, GY=49, GZ=151[0m
+[0;33mW (23926) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (23946) MAIN: MPU6050 Data #975:[0m
+[0;32mI (23946) MAIN:   Accel: X=0.062 g, Y=-0.010 g, Z=0.936 g[0m
+[0;32mI (23946) MAIN:   Gyro:  X=-0.89 °/s, Y=0.75 °/s, Z=2.27 °/s[0m
+[0;32mI (23946) MAIN:   Temp:  26.20 °C[0m
+[0;32mI (23946) MAIN:   Raw:   AX=507, AY=-86, AZ=7668, GX=-58, GY=49, GZ=149[0m
+[0;33mW (24436) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (24456) MAIN: MPU6050 Data #1000:[0m
+[0;32mI (24456) MAIN:   Accel: X=0.063 g, Y=-0.012 g, Z=0.936 g[0m
+[0;32mI (24456) MAIN:   Gyro:  X=-0.92 °/s, Y=0.75 °/s, Z=2.27 °/s[0m
+[0;32mI (24456) MAIN:   Temp:  26.19 °C[0m
+[0;32mI (24456) MAIN:   Raw:   AX=517, AY=-97, AZ=7668, GX=-60, GY=49, GZ=149[0m
+[0;33mW (24946) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (24966) MAIN: MPU6050 Data #1025:[0m
+[0;32mI (24966) MAIN:   Accel: X=0.065 g, Y=-0.013 g, Z=0.939 g[0m
+[0;32mI (24966) MAIN:   Gyro:  X=-0.92 °/s, Y=0.72 °/s, Z=2.27 °/s[0m
+[0;32mI (24966) MAIN:   Temp:  26.19 °C[0m
+[0;32mI (24966) MAIN:   Raw:   AX=532, AY=-109, AZ=7689, GX=-60, GY=47, GZ=149[0m
+[0;33mW (25456) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (25476) MAIN: MPU6050 Data #1050:[0m
+[0;32mI (25476) MAIN:   Accel: X=0.067 g, Y=-0.010 g, Z=0.937 g[0m
+[0;32mI (25476) MAIN:   Gyro:  X=-0.90 °/s, Y=0.70 °/s, Z=2.27 °/s[0m
+[0;32mI (25476) MAIN:   Temp:  26.20 °C[0m
+[0;32mI (25476) MAIN:   Raw:   AX=548, AY=-80, AZ=7678, GX=-59, GY=46, GZ=149[0m
+[0;33mW (25966) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (25986) MAIN: MPU6050 Data #1075:[0m
+[0;32mI (25986) MAIN:   Accel: X=0.064 g, Y=-0.010 g, Z=0.941 g[0m
+[0;32mI (25986) MAIN:   Gyro:  X=-0.92 °/s, Y=0.76 °/s, Z=2.20 °/s[0m
+[0;32mI (25986) MAIN:   Temp:  26.19 °C[0m
+[0;32mI (25986) MAIN:   Raw:   AX=525, AY=-85, AZ=7706, GX=-60, GY=50, GZ=144[0m
+[0;33mW (26476) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (26496) MAIN: MPU6050 Data #1100:[0m
+[0;32mI (26496) MAIN:   Accel: X=0.064 g, Y=-0.012 g, Z=0.939 g[0m
+[0;32mI (26496) MAIN:   Gyro:  X=-0.92 °/s, Y=0.69 °/s, Z=2.27 °/s[0m
+[0;32mI (26496) MAIN:   Temp:  26.21 °C[0m
+[0;32mI (26496) MAIN:   Raw:   AX=522, AY=-96, AZ=7690, GX=-60, GY=45, GZ=149[0m
+[0;33mW (26986) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (27006) MAIN: MPU6050 Data #1125:[0m
+[0;32mI (27006) MAIN:   Accel: X=0.066 g, Y=-0.012 g, Z=0.939 g[0m
+[0;32mI (27006) MAIN:   Gyro:  X=-0.93 °/s, Y=0.70 °/s, Z=2.27 °/s[0m
+[0;32mI (27006) MAIN:   Temp:  26.21 °C[0m
+[0;32mI (27006) MAIN:   Raw:   AX=543, AY=-101, AZ=7691, GX=-61, GY=46, GZ=149[0m
+[0;33mW (27496) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (27516) MAIN: MPU6050 Data #1150:[0m
+[0;32mI (27516) MAIN:   Accel: X=0.065 g, Y=-0.010 g, Z=0.938 g[0m
+[0;32mI (27516) MAIN:   Gyro:  X=-0.93 °/s, Y=0.73 °/s, Z=2.31 °/s[0m
+[0;32mI (27516) MAIN:   Temp:  26.20 °C[0m
+[0;32mI (27516) MAIN:   Raw:   AX=531, AY=-85, AZ=7687, GX=-61, GY=48, GZ=151[0m
+[0;33mW (28006) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (28026) MAIN: MPU6050 Data #1175:[0m
+[0;32mI (28026) MAIN:   Accel: X=0.065 g, Y=-0.011 g, Z=0.932 g[0m
+[0;32mI (28026) MAIN:   Gyro:  X=-0.89 °/s, Y=0.73 °/s, Z=2.27 °/s[0m
+[0;32mI (28026) MAIN:   Temp:  26.19 °C[0m
+[0;32mI (28026) MAIN:   Raw:   AX=529, AY=-93, AZ=7632, GX=-58, GY=48, GZ=149[0m
+[0;33mW (28516) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (28536) MAIN: MPU6050 Data #1200:[0m
+[0;32mI (28536) MAIN:   Accel: X=0.063 g, Y=-0.011 g, Z=0.936 g[0m
+[0;32mI (28536) MAIN:   Gyro:  X=-0.95 °/s, Y=0.76 °/s, Z=2.29 °/s[0m
+[0;32mI (28536) MAIN:   Temp:  26.19 °C[0m
+[0;32mI (28536) MAIN:   Raw:   AX=520, AY=-92, AZ=7664, GX=-62, GY=50, GZ=150[0m
+[0;33mW (29026) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (29046) MAIN: MPU6050 Data #1225:[0m
+[0;32mI (29046) MAIN:   Accel: X=0.065 g, Y=-0.008 g, Z=0.940 g[0m
+[0;32mI (29046) MAIN:   Gyro:  X=-0.89 °/s, Y=0.67 °/s, Z=2.31 °/s[0m
+[0;32mI (29046) MAIN:   Temp:  26.20 °C[0m
+[0;32mI (29046) MAIN:   Raw:   AX=529, AY=-65, AZ=7700, GX=-58, GY=44, GZ=151[0m
+[0;33mW (29536) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (29556) MAIN: MPU6050 Data #1250:[0m
+[0;32mI (29556) MAIN:   Accel: X=0.065 g, Y=-0.011 g, Z=0.939 g[0m
+[0;32mI (29556) MAIN:   Gyro:  X=-0.96 °/s, Y=0.76 °/s, Z=2.27 °/s[0m
+[0;32mI (29556) MAIN:   Temp:  26.21 °C[0m
+[0;32mI (29556) MAIN:   Raw:   AX=532, AY=-87, AZ=7692, GX=-63, GY=50, GZ=149[0m
+[0;33mW (30046) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (30066) MAIN: MPU6050 Data #1275:[0m
+[0;32mI (30066) MAIN:   Accel: X=0.067 g, Y=-0.011 g, Z=0.936 g[0m
+[0;32mI (30066) MAIN:   Gyro:  X=-0.93 °/s, Y=0.76 °/s, Z=2.27 °/s[0m
+[0;32mI (30066) MAIN:   Temp:  26.20 °C[0m
+[0;32mI (30066) MAIN:   Raw:   AX=547, AY=-87, AZ=7669, GX=-61, GY=50, GZ=149[0m
+[0;33mW (30556) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (30576) MAIN: MPU6050 Data #1300:[0m
+[0;32mI (30576) MAIN:   Accel: X=0.065 g, Y=-0.011 g, Z=0.938 g[0m
+[0;32mI (30576) MAIN:   Gyro:  X=-0.90 °/s, Y=0.72 °/s, Z=2.24 °/s[0m
+[0;32mI (30576) MAIN:   Temp:  26.20 °C[0m
+[0;32mI (30576) MAIN:   Raw:   AX=532, AY=-93, AZ=7681, GX=-59, GY=47, GZ=147[0m
+[0;33mW (31066) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (31086) MAIN: MPU6050 Data #1325:[0m
+[0;32mI (31086) MAIN:   Accel: X=0.067 g, Y=-0.012 g, Z=0.935 g[0m
+[0;32mI (31086) MAIN:   Gyro:  X=-0.92 °/s, Y=0.79 °/s, Z=2.26 °/s[0m
+[0;32mI (31086) MAIN:   Temp:  26.22 °C[0m
+[0;32mI (31086) MAIN:   Raw:   AX=545, AY=-95, AZ=7663, GX=-60, GY=52, GZ=148[0m
+[0;33mW (31576) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (31596) MAIN: MPU6050 Data #1350:[0m
+[0;32mI (31596) MAIN:   Accel: X=0.064 g, Y=-0.010 g, Z=0.942 g[0m
+[0;32mI (31596) MAIN:   Gyro:  X=-0.92 °/s, Y=0.66 °/s, Z=2.29 °/s[0m
+[0;32mI (31596) MAIN:   Temp:  26.21 °C[0m
+[0;32mI (31596) MAIN:   Raw:   AX=524, AY=-78, AZ=7717, GX=-60, GY=43, GZ=150[0m
+[1;31mE (32086) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (32086) transport_base: Failed to open a new connection: 32774[0m
+[1;31mE (32086) transport_ws: Error connecting to host 10.175.132.216:8765[0m
+[1;31mE (32086) websocket_client: esp_transport_connect() failed with -1, transport_error=ESP_ERR_ESP_TLS_CONNECTION_TIMEOUT, tls_error_code=0, tls_flags=0, esp_ws_handshake_status_code=0, errno=119[0m
+[0;33mW (32106) MAIN: WebSocket not connected, data not sent[0m
+[1;31mE (32106) MAIN: ⚠️  WEBSOCKET_EVENT_ERROR - Connection issue detected[0m
+[0;32mI (32116) websocket_client: Reconnect after 10000 ms[0m
+[0;33mW (32116) MAIN: ❌ WEBSOCKET_EVENT_DISCONNECTED - Attempting to reconnect...[0m
+[0;32mI (32126) MAIN: MPU6050 Data #1375:[0m
+[0;32mI (32126) MAIN:   Accel: X=0.063 g, Y=-0.010 g, Z=0.942 g[0m
+[0;32mI (32136) MAIN:   Gyro:  X=-0.90 °/s, Y=0.72 °/s, Z=2.27 °/s[0m
+[0;32mI (32136) MAIN:   Temp:  26.22 °C[0m
+[0;32mI (32146) MAIN:   Raw:   AX=519, AY=-84, AZ=7714, GX=-59, GY=47, GZ=149[0m
+[0;33mW (32626) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (32646) MAIN: MPU6050 Data #1400:[0m
+[0;32mI (32646) MAIN:   Accel: X=0.065 g, Y=-0.011 g, Z=0.937 g[0m
+[0;32mI (32646) MAIN:   Gyro:  X=-0.93 °/s, Y=0.73 °/s, Z=2.34 °/s[0m
+[0;32mI (32646) MAIN:   Temp:  26.22 °C[0m
+[0;32mI (32646) MAIN:   Raw:   AX=532, AY=-88, AZ=7672, GX=-61, GY=48, GZ=153[0m
+[0;33mW (33136) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (33156) MAIN: MPU6050 Data #1425:[0m
+[0;32mI (33156) MAIN:   Accel: X=0.064 g, Y=-0.012 g, Z=0.937 g[0m
+[0;32mI (33156) MAIN:   Gyro:  X=-0.89 °/s, Y=0.73 °/s, Z=2.29 °/s[0m
+[0;32mI (33156) MAIN:   Temp:  26.21 °C[0m
+[0;32mI (33156) MAIN:   Raw:   AX=524, AY=-96, AZ=7677, GX=-58, GY=48, GZ=150[0m
+[0;33mW (33646) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (33666) MAIN: MPU6050 Data #1450:[0m
+[0;32mI (33666) MAIN:   Accel: X=0.064 g, Y=-0.011 g, Z=0.935 g[0m
+[0;32mI (33666) MAIN:   Gyro:  X=-0.92 °/s, Y=0.72 °/s, Z=2.32 °/s[0m
+[0;32mI (33666) MAIN:   Temp:  26.22 °C[0m
+[0;32mI (33666) MAIN:   Raw:   AX=526, AY=-93, AZ=7662, GX=-60, GY=47, GZ=152[0m
+[0;33mW (34156) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (34176) MAIN: MPU6050 Data #1475:[0m
+[0;32mI (34176) MAIN:   Accel: X=0.064 g, Y=-0.011 g, Z=0.937 g[0m
+[0;32mI (34176) MAIN:   Gyro:  X=-0.95 °/s, Y=0.67 °/s, Z=2.26 °/s[0m
+[0;32mI (34176) MAIN:   Temp:  26.19 °C[0m
+[0;32mI (34176) MAIN:   Raw:   AX=525, AY=-91, AZ=7679, GX=-62, GY=44, GZ=148[0m
+[0;33mW (34666) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (34686) MAIN: MPU6050 Data #1500:[0m
+[0;32mI (34686) MAIN:   Accel: X=0.066 g, Y=-0.014 g, Z=0.938 g[0m
+[0;32mI (34686) MAIN:   Gyro:  X=-0.89 °/s, Y=0.70 °/s, Z=2.23 °/s[0m
+[0;32mI (34686) MAIN:   Temp:  26.22 °C[0m
+[0;32mI (34686) MAIN:   Raw:   AX=540, AY=-112, AZ=7680, GX=-58, GY=46, GZ=146[0m
+[0;33mW (35176) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (35196) MAIN: MPU6050 Data #1525:[0m
+[0;32mI (35196) MAIN:   Accel: X=0.064 g, Y=-0.008 g, Z=0.937 g[0m
+[0;32mI (35196) MAIN:   Gyro:  X=-0.92 °/s, Y=0.75 °/s, Z=2.27 °/s[0m
+[0;32mI (35196) MAIN:   Temp:  26.21 °C[0m
+[0;32mI (35196) MAIN:   Raw:   AX=522, AY=-66, AZ=7673, GX=-60, GY=49, GZ=149[0m
+[0;33mW (35686) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (35706) MAIN: MPU6050 Data #1550:[0m
+[0;32mI (35706) MAIN:   Accel: X=0.065 g, Y=-0.011 g, Z=0.934 g[0m
+[0;32mI (35706) MAIN:   Gyro:  X=-0.93 °/s, Y=0.75 °/s, Z=2.27 °/s[0m
+[0;32mI (35706) MAIN:   Temp:  26.22 °C[0m
+[0;32mI (35706) MAIN:   Raw:   AX=531, AY=-93, AZ=7654, GX=-61, GY=49, GZ=149[0m
+[0;33mW (36196) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (36216) MAIN: MPU6050 Data #1575:[0m
+[0;32mI (36216) MAIN:   Accel: X=0.065 g, Y=-0.012 g, Z=0.937 g[0m
+[0;32mI (36216) MAIN:   Gyro:  X=-0.87 °/s, Y=0.75 °/s, Z=2.26 °/s[0m
+[0;32mI (36216) MAIN:   Temp:  26.23 °C[0m
+[0;32mI (36216) MAIN:   Raw:   AX=529, AY=-96, AZ=7676, GX=-57, GY=49, GZ=148[0m
+[0;33mW (36706) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (36726) MAIN: MPU6050 Data #1600:[0m
+[0;32mI (36726) MAIN:   Accel: X=0.067 g, Y=-0.012 g, Z=0.935 g[0m
+[0;32mI (36726) MAIN:   Gyro:  X=-0.90 °/s, Y=0.73 °/s, Z=2.21 °/s[0m
+[0;32mI (36726) MAIN:   Temp:  26.21 °C[0m
+[0;32mI (36726) MAIN:   Raw:   AX=550, AY=-95, AZ=7656, GX=-59, GY=48, GZ=145[0m
+[0;33mW (37216) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (37236) MAIN: MPU6050 Data #1625:[0m
+[0;32mI (37236) MAIN:   Accel: X=0.066 g, Y=-0.012 g, Z=0.932 g[0m
+[0;32mI (37236) MAIN:   Gyro:  X=-0.92 °/s, Y=0.72 °/s, Z=2.34 °/s[0m
+[0;32mI (37236) MAIN:   Temp:  26.24 °C[0m
+[0;32mI (37236) MAIN:   Raw:   AX=539, AY=-97, AZ=7631, GX=-60, GY=47, GZ=153[0m
+[0;33mW (37726) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (37746) MAIN: MPU6050 Data #1650:[0m
+[0;32mI (37746) MAIN:   Accel: X=0.064 g, Y=-0.010 g, Z=0.940 g[0m
+[0;32mI (37746) MAIN:   Gyro:  X=-0.90 °/s, Y=0.75 °/s, Z=2.29 °/s[0m
+[0;32mI (37746) MAIN:   Temp:  26.23 °C[0m
+[0;32mI (37746) MAIN:   Raw:   AX=524, AY=-81, AZ=7699, GX=-59, GY=49, GZ=150[0m
+[0;33mW (38236) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (38256) MAIN: MPU6050 Data #1675:[0m
+[0;32mI (38256) MAIN:   Accel: X=0.064 g, Y=-0.010 g, Z=0.939 g[0m
+[0;32mI (38256) MAIN:   Gyro:  X=-0.93 °/s, Y=0.73 °/s, Z=2.26 °/s[0m
+[0;32mI (38256) MAIN:   Temp:  26.23 °C[0m
+[0;32mI (38256) MAIN:   Raw:   AX=525, AY=-85, AZ=7691, GX=-61, GY=48, GZ=148[0m
+[0;33mW (38746) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (38766) MAIN: MPU6050 Data #1700:[0m
+[0;32mI (38766) MAIN:   Accel: X=0.066 g, Y=-0.012 g, Z=0.938 g[0m
+[0;32mI (38766) MAIN:   Gyro:  X=-0.89 °/s, Y=0.72 °/s, Z=2.29 °/s[0m
+[0;32mI (38766) MAIN:   Temp:  26.22 °C[0m
+[0;32mI (38766) MAIN:   Raw:   AX=542, AY=-99, AZ=7684, GX=-58, GY=47, GZ=150[0m
+[0;33mW (39256) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (39276) MAIN: MPU6050 Data #1725:[0m
+[0;32mI (39276) MAIN:   Accel: X=0.066 g, Y=-0.009 g, Z=0.936 g[0m
+[0;32mI (39276) MAIN:   Gyro:  X=-0.93 °/s, Y=0.72 °/s, Z=2.29 °/s[0m
+[0;32mI (39276) MAIN:   Temp:  26.23 °C[0m
+[0;32mI (39276) MAIN:   Raw:   AX=544, AY=-75, AZ=7671, GX=-61, GY=47, GZ=150[0m
+[0;33mW (39766) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (39786) MAIN: MPU6050 Data #1750:[0m
+[0;32mI (39786) MAIN:   Accel: X=0.065 g, Y=-0.014 g, Z=0.938 g[0m
+[0;32mI (39786) MAIN:   Gyro:  X=-0.89 °/s, Y=0.64 °/s, Z=2.32 °/s[0m
+[0;32mI (39786) MAIN:   Temp:  26.23 °C[0m
+[0;32mI (39786) MAIN:   Raw:   AX=533, AY=-118, AZ=7680, GX=-58, GY=42, GZ=152[0m
+[0;33mW (40276) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (40296) MAIN: MPU6050 Data #1775:[0m
+[0;32mI (40296) MAIN:   Accel: X=0.064 g, Y=-0.012 g, Z=0.937 g[0m
+[0;32mI (40296) MAIN:   Gyro:  X=-0.90 °/s, Y=0.75 °/s, Z=2.29 °/s[0m
+[0;32mI (40296) MAIN:   Temp:  26.26 °C[0m
+[0;32mI (40296) MAIN:   Raw:   AX=525, AY=-101, AZ=7675, GX=-59, GY=49, GZ=150[0m
+[0;33mW (40786) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (40806) MAIN: MPU6050 Data #1800:[0m
+[0;32mI (40806) MAIN:   Accel: X=0.061 g, Y=-0.013 g, Z=0.938 g[0m
+[0;32mI (40806) MAIN:   Gyro:  X=-0.95 °/s, Y=0.75 °/s, Z=2.27 °/s[0m
+[0;32mI (40806) MAIN:   Temp:  26.24 °C[0m
+[0;32mI (40806) MAIN:   Raw:   AX=499, AY=-104, AZ=7688, GX=-62, GY=49, GZ=149[0m
+[0;33mW (41296) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (41316) MAIN: MPU6050 Data #1825:[0m
+[0;32mI (41316) MAIN:   Accel: X=0.062 g, Y=-0.013 g, Z=0.937 g[0m
+[0;32mI (41316) MAIN:   Gyro:  X=-0.92 °/s, Y=0.70 °/s, Z=2.31 °/s[0m
+[0;32mI (41316) MAIN:   Temp:  26.27 °C[0m
+[0;32mI (41316) MAIN:   Raw:   AX=507, AY=-103, AZ=7672, GX=-60, GY=46, GZ=151[0m
+[0;33mW (41806) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (41826) MAIN: MPU6050 Data #1850:[0m
+[0;32mI (41826) MAIN:   Accel: X=0.068 g, Y=-0.012 g, Z=0.940 g[0m
+[0;32mI (41826) MAIN:   Gyro:  X=-0.92 °/s, Y=0.70 °/s, Z=2.26 °/s[0m
+[0;32mI (41826) MAIN:   Temp:  26.26 °C[0m
+[0;32mI (41826) MAIN:   Raw:   AX=558, AY=-100, AZ=7697, GX=-60, GY=46, GZ=148[0m
+[0;33mW (42316) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (42336) MAIN: MPU6050 Data #1875:[0m
+[0;32mI (42336) MAIN:   Accel: X=0.065 g, Y=-0.009 g, Z=0.941 g[0m
+[0;32mI (42336) MAIN:   Gyro:  X=-0.92 °/s, Y=0.76 °/s, Z=2.27 °/s[0m
+[0;32mI (42336) MAIN:   Temp:  26.25 °C[0m
+[0;32mI (42336) MAIN:   Raw:   AX=535, AY=-76, AZ=7711, GX=-60, GY=50, GZ=149[0m
+[0;33mW (42826) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (42846) MAIN: MPU6050 Data #1900:[0m
+[0;32mI (42846) MAIN:   Accel: X=0.069 g, Y=-0.014 g, Z=0.936 g[0m
+[0;32mI (42846) MAIN:   Gyro:  X=-0.96 °/s, Y=0.75 °/s, Z=2.26 °/s[0m
+[0;32mI (42846) MAIN:   Temp:  26.24 °C[0m
+[0;32mI (42846) MAIN:   Raw:   AX=566, AY=-113, AZ=7664, GX=-63, GY=49, GZ=148[0m
+[0;33mW (43336) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (43356) MAIN: MPU6050 Data #1925:[0m
+[0;32mI (43356) MAIN:   Accel: X=0.067 g, Y=-0.009 g, Z=0.936 g[0m
+[0;32mI (43356) MAIN:   Gyro:  X=-0.96 °/s, Y=0.76 °/s, Z=2.27 °/s[0m
+[0;32mI (43356) MAIN:   Temp:  26.25 °C[0m
+[0;32mI (43356) MAIN:   Raw:   AX=548, AY=-77, AZ=7664, GX=-63, GY=50, GZ=149[0m
+[0;33mW (43846) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (43866) MAIN: MPU6050 Data #1950:[0m
+[0;32mI (43866) MAIN:   Accel: X=0.062 g, Y=-0.011 g, Z=0.936 g[0m
+[0;32mI (43866) MAIN:   Gyro:  X=-0.92 °/s, Y=0.76 °/s, Z=2.32 °/s[0m
+[0;32mI (43866) MAIN:   Temp:  26.24 °C[0m
+[0;32mI (43866) MAIN:   Raw:   AX=509, AY=-87, AZ=7665, GX=-60, GY=50, GZ=152[0m
+[0;33mW (44356) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (44376) MAIN: MPU6050 Data #1975:[0m
+[0;32mI (44376) MAIN:   Accel: X=0.064 g, Y=-0.011 g, Z=0.935 g[0m
+[0;32mI (44376) MAIN:   Gyro:  X=-0.95 °/s, Y=0.76 °/s, Z=2.27 °/s[0m
+[0;32mI (44376) MAIN:   Temp:  26.25 °C[0m
+[0;32mI (44376) MAIN:   Raw:   AX=523, AY=-87, AZ=7662, GX=-62, GY=50, GZ=149[0m
+[0;33mW (44866) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (44886) MAIN: MPU6050 Data #2000:[0m
+[0;32mI (44886) MAIN:   Accel: X=0.063 g, Y=-0.012 g, Z=0.937 g[0m
+[0;32mI (44886) MAIN:   Gyro:  X=-0.93 °/s, Y=0.79 °/s, Z=2.23 °/s[0m
+[0;32mI (44886) MAIN:   Temp:  26.26 °C[0m
+[0;32mI (44886) MAIN:   Raw:   AX=519, AY=-96, AZ=7673, GX=-61, GY=52, GZ=146[0m
+[0;33mW (45376) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (45396) MAIN: MPU6050 Data #2025:[0m
+[0;32mI (45396) MAIN:   Accel: X=0.065 g, Y=-0.010 g, Z=0.932 g[0m
+[0;32mI (45396) MAIN:   Gyro:  X=-0.92 °/s, Y=0.72 °/s, Z=2.32 °/s[0m
+[0;32mI (45396) MAIN:   Temp:  26.27 °C[0m
+[0;32mI (45396) MAIN:   Raw:   AX=532, AY=-79, AZ=7637, GX=-60, GY=47, GZ=152[0m
+[0;33mW (45886) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (45906) MAIN: MPU6050 Data #2050:[0m
+[0;32mI (45906) MAIN:   Accel: X=0.063 g, Y=-0.012 g, Z=0.937 g[0m
+[0;32mI (45906) MAIN:   Gyro:  X=-1.11 °/s, Y=0.84 °/s, Z=2.31 °/s[0m
+[0;32mI (45906) MAIN:   Temp:  26.26 °C[0m
+[0;32mI (45906) MAIN:   Raw:   AX=519, AY=-99, AZ=7678, GX=-73, GY=55, GZ=151[0m
+[0;33mW (46396) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (46416) MAIN: MPU6050 Data #2075:[0m
+[0;32mI (46416) MAIN:   Accel: X=0.062 g, Y=-0.014 g, Z=0.941 g[0m
+[0;32mI (46416) MAIN:   Gyro:  X=-0.92 °/s, Y=0.70 °/s, Z=2.29 °/s[0m
+[0;32mI (46416) MAIN:   Temp:  26.27 °C[0m
+[0;32mI (46416) MAIN:   Raw:   AX=512, AY=-112, AZ=7709, GX=-60, GY=46, GZ=150[0m
+[0;33mW (46906) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (46926) MAIN: MPU6050 Data #2100:[0m
+[0;32mI (46926) MAIN:   Accel: X=0.063 g, Y=-0.009 g, Z=0.936 g[0m
+[0;32mI (46926) MAIN:   Gyro:  X=-0.92 °/s, Y=0.73 °/s, Z=2.27 °/s[0m
+[0;32mI (46926) MAIN:   Temp:  26.25 °C[0m
+[0;32mI (46926) MAIN:   Raw:   AX=518, AY=-73, AZ=7667, GX=-60, GY=48, GZ=149[0m
+[0;33mW (47416) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (47436) MAIN: MPU6050 Data #2125:[0m
+[0;32mI (47436) MAIN:   Accel: X=0.064 g, Y=-0.013 g, Z=0.935 g[0m
+[0;32mI (47436) MAIN:   Gyro:  X=-0.90 °/s, Y=0.67 °/s, Z=2.26 °/s[0m
+[0;32mI (47436) MAIN:   Temp:  26.24 °C[0m
+[0;32mI (47436) MAIN:   Raw:   AX=521, AY=-108, AZ=7658, GX=-59, GY=44, GZ=148[0m
+[0;33mW (47926) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (47946) MAIN: MPU6050 Data #2150:[0m
+[0;32mI (47946) MAIN:   Accel: X=0.067 g, Y=-0.008 g, Z=0.936 g[0m
+[0;32mI (47946) MAIN:   Gyro:  X=-0.95 °/s, Y=0.73 °/s, Z=2.23 °/s[0m
+[0;32mI (47946) MAIN:   Temp:  26.26 °C[0m
+[0;32mI (47946) MAIN:   Raw:   AX=547, AY=-65, AZ=7670, GX=-62, GY=48, GZ=146[0m
+[0;33mW (48436) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (48456) MAIN: MPU6050 Data #2175:[0m
+[0;32mI (48456) MAIN:   Accel: X=0.064 g, Y=-0.013 g, Z=0.935 g[0m
+[0;32mI (48456) MAIN:   Gyro:  X=-0.93 °/s, Y=0.73 °/s, Z=2.29 °/s[0m
+[0;32mI (48456) MAIN:   Temp:  26.25 °C[0m
+[0;32mI (48456) MAIN:   Raw:   AX=522, AY=-104, AZ=7658, GX=-61, GY=48, GZ=150[0m
+[0;33mW (48946) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (48966) MAIN: MPU6050 Data #2200:[0m
+[0;32mI (48966) MAIN:   Accel: X=0.063 g, Y=-0.012 g, Z=0.938 g[0m
+[0;32mI (48966) MAIN:   Gyro:  X=-0.92 °/s, Y=0.75 °/s, Z=2.32 °/s[0m
+[0;32mI (48966) MAIN:   Temp:  26.27 °C[0m
+[0;32mI (48966) MAIN:   Raw:   AX=517, AY=-99, AZ=7683, GX=-60, GY=49, GZ=152[0m
+[0;33mW (49456) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (49476) MAIN: MPU6050 Data #2225:[0m
+[0;32mI (49476) MAIN:   Accel: X=0.065 g, Y=-0.011 g, Z=0.938 g[0m
+[0;32mI (49476) MAIN:   Gyro:  X=-0.93 °/s, Y=0.76 °/s, Z=2.32 °/s[0m
+[0;32mI (49476) MAIN:   Temp:  26.27 °C[0m
+[0;32mI (49476) MAIN:   Raw:   AX=533, AY=-88, AZ=7680, GX=-61, GY=50, GZ=152[0m
+[0;33mW (49966) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (49986) MAIN: MPU6050 Data #2250:[0m
+[0;32mI (49986) MAIN:   Accel: X=0.062 g, Y=-0.010 g, Z=0.935 g[0m
+[0;32mI (49986) MAIN:   Gyro:  X=-0.93 °/s, Y=0.76 °/s, Z=2.27 °/s[0m
+[0;32mI (49986) MAIN:   Temp:  26.25 °C[0m
+[0;32mI (49986) MAIN:   Raw:   AX=505, AY=-86, AZ=7662, GX=-61, GY=50, GZ=149[0m
+[0;33mW (50476) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (50496) MAIN: MPU6050 Data #2275:[0m
+[0;32mI (50496) MAIN:   Accel: X=0.066 g, Y=-0.009 g, Z=0.937 g[0m
+[0;32mI (50496) MAIN:   Gyro:  X=-0.87 °/s, Y=0.73 °/s, Z=2.27 °/s[0m
+[0;32mI (50496) MAIN:   Temp:  26.26 °C[0m
+[0;32mI (50496) MAIN:   Raw:   AX=544, AY=-73, AZ=7673, GX=-57, GY=48, GZ=149[0m
+[0;33mW (50986) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (51006) MAIN: MPU6050 Data #2300:[0m
+[0;32mI (51006) MAIN:   Accel: X=0.063 g, Y=-0.010 g, Z=0.937 g[0m
+[0;32mI (51006) MAIN:   Gyro:  X=-0.92 °/s, Y=0.72 °/s, Z=2.26 °/s[0m
+[0;32mI (51006) MAIN:   Temp:  26.25 °C[0m
+[0;32mI (51006) MAIN:   Raw:   AX=518, AY=-83, AZ=7672, GX=-60, GY=47, GZ=148[0m
+[0;33mW (51496) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (51516) MAIN: MPU6050 Data #2325:[0m
+[0;32mI (51516) MAIN:   Accel: X=0.065 g, Y=-0.011 g, Z=0.940 g[0m
+[0;32mI (51516) MAIN:   Gyro:  X=-0.96 °/s, Y=0.75 °/s, Z=2.27 °/s[0m
+[0;32mI (51516) MAIN:   Temp:  26.27 °C[0m
+[0;32mI (51516) MAIN:   Raw:   AX=535, AY=-92, AZ=7698, GX=-63, GY=49, GZ=149[0m
+[0;33mW (52006) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (52026) MAIN: MPU6050 Data #2350:[0m
+[0;32mI (52026) MAIN:   Accel: X=0.061 g, Y=-0.008 g, Z=0.937 g[0m
+[0;32mI (52026) MAIN:   Gyro:  X=-0.96 °/s, Y=0.87 °/s, Z=2.24 °/s[0m
+[0;32mI (52026) MAIN:   Temp:  26.24 °C[0m
+[0;32mI (52026) MAIN:   Raw:   AX=498, AY=-62, AZ=7678, GX=-63, GY=57, GZ=147[0m
+[1;31mE (52136) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (52136) transport_base: Failed to open a new connection: 32774[0m
+[1;31mE (52136) transport_ws: Error connecting to host 10.175.132.216:8765[0m
+[1;31mE (52136) websocket_client: esp_transport_connect() failed with -1, transport_error=ESP_ERR_ESP_TLS_CONNECTION_TIMEOUT, tls_error_code=0, tls_flags=0, esp_ws_handshake_status_code=0, errno=119[0m
+[1;31mE (52156) MAIN: ⚠️  WEBSOCKET_EVENT_ERROR - Connection issue detected[0m
+[0;32mI (52156) websocket_client: Reconnect after 10000 ms[0m
+[0;33mW (52166) MAIN: ❌ WEBSOCKET_EVENT_DISCONNECTED - Attempting to reconnect...[0m
+[0;33mW (52536) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (52556) MAIN: MPU6050 Data #2375:[0m
+[0;32mI (52556) MAIN:   Accel: X=0.062 g, Y=-0.011 g, Z=0.935 g[0m
+[0;32mI (52556) MAIN:   Gyro:  X=-0.96 °/s, Y=0.75 °/s, Z=2.26 °/s[0m
+[0;32mI (52556) MAIN:   Temp:  26.25 °C[0m
+[0;32mI (52556) MAIN:   Raw:   AX=511, AY=-91, AZ=7663, GX=-63, GY=49, GZ=148[0m
+[0;33mW (53046) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (53066) MAIN: MPU6050 Data #2400:[0m
+[0;32mI (53066) MAIN:   Accel: X=0.061 g, Y=-0.010 g, Z=0.934 g[0m
+[0;32mI (53066) MAIN:   Gyro:  X=-0.96 °/s, Y=0.76 °/s, Z=2.23 °/s[0m
+[0;32mI (53066) MAIN:   Temp:  26.26 °C[0m
+[0;32mI (53066) MAIN:   Raw:   AX=501, AY=-85, AZ=7650, GX=-63, GY=50, GZ=146[0m
+[0;33mW (53556) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (53576) MAIN: MPU6050 Data #2425:[0m
+[0;32mI (53576) MAIN:   Accel: X=0.066 g, Y=-0.011 g, Z=0.937 g[0m
+[0;32mI (53576) MAIN:   Gyro:  X=-0.93 °/s, Y=0.72 °/s, Z=2.24 °/s[0m
+[0;32mI (53576) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (53576) MAIN:   Raw:   AX=538, AY=-93, AZ=7678, GX=-61, GY=47, GZ=147[0m
+[0;33mW (54066) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (54086) MAIN: MPU6050 Data #2450:[0m
+[0;32mI (54086) MAIN:   Accel: X=0.064 g, Y=-0.013 g, Z=0.938 g[0m
+[0;32mI (54086) MAIN:   Gyro:  X=-0.95 °/s, Y=0.61 °/s, Z=2.21 °/s[0m
+[0;32mI (54086) MAIN:   Temp:  26.26 °C[0m
+[0;32mI (54086) MAIN:   Raw:   AX=522, AY=-105, AZ=7686, GX=-62, GY=40, GZ=145[0m
+[0;33mW (54576) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (54596) MAIN: MPU6050 Data #2475:[0m
+[0;32mI (54596) MAIN:   Accel: X=0.062 g, Y=-0.012 g, Z=0.933 g[0m
+[0;32mI (54596) MAIN:   Gyro:  X=-0.90 °/s, Y=0.82 °/s, Z=2.35 °/s[0m
+[0;32mI (54596) MAIN:   Temp:  26.28 °C[0m
+[0;32mI (54596) MAIN:   Raw:   AX=509, AY=-96, AZ=7647, GX=-59, GY=54, GZ=154[0m
+[0;33mW (55086) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (55106) MAIN: MPU6050 Data #2500:[0m
+[0;32mI (55106) MAIN:   Accel: X=0.067 g, Y=-0.010 g, Z=0.937 g[0m
+[0;32mI (55106) MAIN:   Gyro:  X=-0.90 °/s, Y=0.72 °/s, Z=2.31 °/s[0m
+[0;32mI (55106) MAIN:   Temp:  26.26 °C[0m
+[0;32mI (55106) MAIN:   Raw:   AX=549, AY=-86, AZ=7676, GX=-59, GY=47, GZ=151[0m
+[0;33mW (55596) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (55616) MAIN: MPU6050 Data #2525:[0m
+[0;32mI (55616) MAIN:   Accel: X=0.062 g, Y=-0.014 g, Z=0.941 g[0m
+[0;32mI (55616) MAIN:   Gyro:  X=-0.98 °/s, Y=0.76 °/s, Z=2.31 °/s[0m
+[0;32mI (55616) MAIN:   Temp:  26.28 °C[0m
+[0;32mI (55616) MAIN:   Raw:   AX=510, AY=-118, AZ=7711, GX=-64, GY=50, GZ=151[0m
+[0;33mW (56106) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (56126) MAIN: MPU6050 Data #2550:[0m
+[0;32mI (56126) MAIN:   Accel: X=0.066 g, Y=-0.014 g, Z=0.935 g[0m
+[0;32mI (56126) MAIN:   Gyro:  X=-0.93 °/s, Y=0.72 °/s, Z=2.26 °/s[0m
+[0;32mI (56126) MAIN:   Temp:  26.26 °C[0m
+[0;32mI (56126) MAIN:   Raw:   AX=541, AY=-111, AZ=7662, GX=-61, GY=47, GZ=148[0m
+[0;33mW (56616) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (56636) MAIN: MPU6050 Data #2575:[0m
+[0;32mI (56636) MAIN:   Accel: X=0.066 g, Y=-0.012 g, Z=0.940 g[0m
+[0;32mI (56636) MAIN:   Gyro:  X=-0.96 °/s, Y=0.73 °/s, Z=2.24 °/s[0m
+[0;32mI (56636) MAIN:   Temp:  26.26 °C[0m
+[0;32mI (56636) MAIN:   Raw:   AX=541, AY=-100, AZ=7697, GX=-63, GY=48, GZ=147[0m
+[0;33mW (57126) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (57146) MAIN: MPU6050 Data #2600:[0m
+[0;32mI (57146) MAIN:   Accel: X=0.066 g, Y=-0.014 g, Z=0.938 g[0m
+[0;32mI (57146) MAIN:   Gyro:  X=-0.92 °/s, Y=0.70 °/s, Z=2.26 °/s[0m
+[0;32mI (57146) MAIN:   Temp:  26.27 °C[0m
+[0;32mI (57146) MAIN:   Raw:   AX=539, AY=-111, AZ=7687, GX=-60, GY=46, GZ=148[0m
+[0;33mW (57636) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (57656) MAIN: MPU6050 Data #2625:[0m
+[0;32mI (57656) MAIN:   Accel: X=0.065 g, Y=-0.010 g, Z=0.939 g[0m
+[0;32mI (57656) MAIN:   Gyro:  X=-0.93 °/s, Y=0.72 °/s, Z=2.26 °/s[0m
+[0;32mI (57656) MAIN:   Temp:  26.28 °C[0m
+[0;32mI (57656) MAIN:   Raw:   AX=529, AY=-86, AZ=7689, GX=-61, GY=47, GZ=148[0m
+[0;33mW (58146) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (58166) MAIN: MPU6050 Data #2650:[0m
+[0;32mI (58166) MAIN:   Accel: X=0.067 g, Y=-0.011 g, Z=0.935 g[0m
+[0;32mI (58166) MAIN:   Gyro:  X=-0.93 °/s, Y=0.72 °/s, Z=2.31 °/s[0m
+[0;32mI (58166) MAIN:   Temp:  26.27 °C[0m
+[0;32mI (58166) MAIN:   Raw:   AX=551, AY=-92, AZ=7660, GX=-61, GY=47, GZ=151[0m
+[0;33mW (58656) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (58676) MAIN: MPU6050 Data #2675:[0m
+[0;32mI (58676) MAIN:   Accel: X=0.065 g, Y=-0.015 g, Z=0.942 g[0m
+[0;32mI (58676) MAIN:   Gyro:  X=-0.96 °/s, Y=0.78 °/s, Z=2.26 °/s[0m
+[0;32mI (58676) MAIN:   Temp:  26.28 °C[0m
+[0;32mI (58676) MAIN:   Raw:   AX=536, AY=-122, AZ=7716, GX=-63, GY=51, GZ=148[0m
+[0;33mW (59166) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (59186) MAIN: MPU6050 Data #2700:[0m
+[0;32mI (59186) MAIN:   Accel: X=0.061 g, Y=-0.013 g, Z=0.936 g[0m
+[0;32mI (59186) MAIN:   Gyro:  X=-0.92 °/s, Y=0.70 °/s, Z=2.27 °/s[0m
+[0;32mI (59186) MAIN:   Temp:  26.27 °C[0m
+[0;32mI (59186) MAIN:   Raw:   AX=503, AY=-104, AZ=7666, GX=-60, GY=46, GZ=149[0m
+[0;33mW (59676) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (59696) MAIN: MPU6050 Data #2725:[0m
+[0;32mI (59696) MAIN:   Accel: X=0.064 g, Y=-0.014 g, Z=0.942 g[0m
+[0;32mI (59696) MAIN:   Gyro:  X=-0.93 °/s, Y=0.72 °/s, Z=2.24 °/s[0m
+[0;32mI (59696) MAIN:   Temp:  26.28 °C[0m
+[0;32mI (59696) MAIN:   Raw:   AX=523, AY=-112, AZ=7715, GX=-61, GY=47, GZ=147[0m
+[0;33mW (60186) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (60206) MAIN: MPU6050 Data #2750:[0m
+[0;32mI (60206) MAIN:   Accel: X=0.061 g, Y=-0.014 g, Z=0.939 g[0m
+[0;32mI (60206) MAIN:   Gyro:  X=-0.95 °/s, Y=0.78 °/s, Z=2.17 °/s[0m
+[0;32mI (60206) MAIN:   Temp:  26.28 °C[0m
+[0;32mI (60206) MAIN:   Raw:   AX=498, AY=-118, AZ=7690, GX=-62, GY=51, GZ=142[0m
+[0;33mW (60696) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (60716) MAIN: MPU6050 Data #2775:[0m
+[0;32mI (60716) MAIN:   Accel: X=0.064 g, Y=-0.011 g, Z=0.937 g[0m
+[0;32mI (60716) MAIN:   Gyro:  X=-0.87 °/s, Y=0.81 °/s, Z=2.37 °/s[0m
+[0;32mI (60716) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (60716) MAIN:   Raw:   AX=523, AY=-93, AZ=7675, GX=-57, GY=53, GZ=155[0m
+[0;33mW (61206) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (61226) MAIN: MPU6050 Data #2800:[0m
+[0;32mI (61226) MAIN:   Accel: X=0.064 g, Y=-0.012 g, Z=0.938 g[0m
+[0;32mI (61226) MAIN:   Gyro:  X=-0.93 °/s, Y=0.72 °/s, Z=2.29 °/s[0m
+[0;32mI (61226) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (61226) MAIN:   Raw:   AX=522, AY=-95, AZ=7680, GX=-61, GY=47, GZ=150[0m
+[0;33mW (61716) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (61736) MAIN: MPU6050 Data #2825:[0m
+[0;32mI (61736) MAIN:   Accel: X=0.066 g, Y=-0.010 g, Z=0.938 g[0m
+[0;32mI (61736) MAIN:   Gyro:  X=-0.93 °/s, Y=0.78 °/s, Z=2.24 °/s[0m
+[0;32mI (61736) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (61736) MAIN:   Raw:   AX=541, AY=-86, AZ=7688, GX=-61, GY=51, GZ=147[0m
+[0;33mW (62226) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (62246) MAIN: MPU6050 Data #2850:[0m
+[0;32mI (62246) MAIN:   Accel: X=0.063 g, Y=-0.011 g, Z=0.936 g[0m
+[0;32mI (62246) MAIN:   Gyro:  X=-0.95 °/s, Y=0.76 °/s, Z=2.29 °/s[0m
+[0;32mI (62246) MAIN:   Temp:  26.28 °C[0m
+[0;32mI (62246) MAIN:   Raw:   AX=514, AY=-94, AZ=7671, GX=-62, GY=50, GZ=150[0m
+[0;33mW (62736) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (62756) MAIN: MPU6050 Data #2875:[0m
+[0;32mI (62756) MAIN:   Accel: X=0.064 g, Y=-0.013 g, Z=0.937 g[0m
+[0;32mI (62756) MAIN:   Gyro:  X=-0.92 °/s, Y=0.76 °/s, Z=2.32 °/s[0m
+[0;32mI (62756) MAIN:   Temp:  26.30 °C[0m
+[0;32mI (62756) MAIN:   Raw:   AX=525, AY=-105, AZ=7676, GX=-60, GY=50, GZ=152[0m
+[0;33mW (63246) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (63266) MAIN: MPU6050 Data #2900:[0m
+[0;32mI (63266) MAIN:   Accel: X=0.064 g, Y=-0.012 g, Z=0.942 g[0m
+[0;32mI (63266) MAIN:   Gyro:  X=-0.90 °/s, Y=0.72 °/s, Z=2.35 °/s[0m
+[0;32mI (63266) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (63266) MAIN:   Raw:   AX=528, AY=-101, AZ=7718, GX=-59, GY=47, GZ=154[0m
+[0;33mW (63756) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (63776) MAIN: MPU6050 Data #2925:[0m
+[0;32mI (63776) MAIN:   Accel: X=0.066 g, Y=-0.010 g, Z=0.935 g[0m
+[0;32mI (63776) MAIN:   Gyro:  X=-0.93 °/s, Y=0.72 °/s, Z=2.29 °/s[0m
+[0;32mI (63776) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (63776) MAIN:   Raw:   AX=541, AY=-83, AZ=7662, GX=-61, GY=47, GZ=150[0m
+[0;33mW (64266) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (64286) MAIN: MPU6050 Data #2950:[0m
+[0;32mI (64286) MAIN:   Accel: X=0.067 g, Y=-0.011 g, Z=0.938 g[0m
+[0;32mI (64286) MAIN:   Gyro:  X=-0.95 °/s, Y=0.76 °/s, Z=2.24 °/s[0m
+[0;32mI (64286) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (64286) MAIN:   Raw:   AX=547, AY=-93, AZ=7686, GX=-62, GY=50, GZ=147[0m
+[0;33mW (64776) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (64796) MAIN: MPU6050 Data #2975:[0m
+[0;32mI (64796) MAIN:   Accel: X=0.064 g, Y=-0.011 g, Z=0.935 g[0m
+[0;32mI (64796) MAIN:   Gyro:  X=-0.93 °/s, Y=0.79 °/s, Z=2.29 °/s[0m
+[0;32mI (64796) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (64796) MAIN:   Raw:   AX=527, AY=-94, AZ=7663, GX=-61, GY=52, GZ=150[0m
+[0;33mW (65286) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (65306) MAIN: MPU6050 Data #3000:[0m
+[0;32mI (65306) MAIN:   Accel: X=0.063 g, Y=-0.011 g, Z=0.938 g[0m
+[0;32mI (65306) MAIN:   Gyro:  X=-0.99 °/s, Y=0.75 °/s, Z=2.29 °/s[0m
+[0;32mI (65306) MAIN:   Temp:  26.30 °C[0m
+[0;32mI (65306) MAIN:   Raw:   AX=515, AY=-94, AZ=7688, GX=-65, GY=49, GZ=150[0m
+[0;33mW (65796) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (65816) MAIN: MPU6050 Data #3025:[0m
+[0;32mI (65816) MAIN:   Accel: X=0.065 g, Y=-0.009 g, Z=0.936 g[0m
+[0;32mI (65816) MAIN:   Gyro:  X=-0.93 °/s, Y=0.73 °/s, Z=2.24 °/s[0m
+[0;32mI (65816) MAIN:   Temp:  26.31 °C[0m
+[0;32mI (65816) MAIN:   Raw:   AX=530, AY=-71, AZ=7669, GX=-61, GY=48, GZ=147[0m
+[0;33mW (66306) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (66326) MAIN: MPU6050 Data #3050:[0m
+[0;32mI (66326) MAIN:   Accel: X=0.070 g, Y=-0.007 g, Z=0.935 g[0m
+[0;32mI (66326) MAIN:   Gyro:  X=-0.92 °/s, Y=0.75 °/s, Z=2.21 °/s[0m
+[0;32mI (66326) MAIN:   Temp:  26.28 °C[0m
+[0;32mI (66326) MAIN:   Raw:   AX=572, AY=-58, AZ=7656, GX=-60, GY=49, GZ=145[0m
+[0;33mW (66816) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (66836) MAIN: MPU6050 Data #3075:[0m
+[0;32mI (66836) MAIN:   Accel: X=0.064 g, Y=-0.010 g, Z=0.942 g[0m
+[0;32mI (66836) MAIN:   Gyro:  X=-0.92 °/s, Y=0.69 °/s, Z=2.29 °/s[0m
+[0;32mI (66836) MAIN:   Temp:  26.30 °C[0m
+[0;32mI (66836) MAIN:   Raw:   AX=527, AY=-81, AZ=7719, GX=-60, GY=45, GZ=150[0m
+[0;33mW (67326) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (67346) MAIN: MPU6050 Data #3100:[0m
+[0;32mI (67346) MAIN:   Accel: X=0.065 g, Y=-0.012 g, Z=0.936 g[0m
+[0;32mI (67346) MAIN:   Gyro:  X=-0.98 °/s, Y=0.72 °/s, Z=2.31 °/s[0m
+[0;32mI (67346) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (67346) MAIN:   Raw:   AX=532, AY=-102, AZ=7667, GX=-64, GY=47, GZ=151[0m
+[0;33mW (67836) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (67856) MAIN: MPU6050 Data #3125:[0m
+[0;32mI (67856) MAIN:   Accel: X=0.061 g, Y=-0.013 g, Z=0.937 g[0m
+[0;32mI (67856) MAIN:   Gyro:  X=-0.92 °/s, Y=0.79 °/s, Z=2.31 °/s[0m
+[0;32mI (67856) MAIN:   Temp:  26.28 °C[0m
+[0;32mI (67856) MAIN:   Raw:   AX=500, AY=-110, AZ=7678, GX=-60, GY=52, GZ=151[0m
+[0;33mW (68346) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (68366) MAIN: MPU6050 Data #3150:[0m
+[0;32mI (68366) MAIN:   Accel: X=0.060 g, Y=-0.013 g, Z=0.942 g[0m
+[0;32mI (68366) MAIN:   Gyro:  X=-1.68 °/s, Y=2.47 °/s, Z=2.02 °/s[0m
+[0;32mI (68366) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (68366) MAIN:   Raw:   AX=490, AY=-110, AZ=7717, GX=-110, GY=162, GZ=132[0m
+[0;33mW (68856) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (68876) MAIN: MPU6050 Data #3175:[0m
+[0;32mI (68876) MAIN:   Accel: X=0.059 g, Y=-0.016 g, Z=0.939 g[0m
+[0;32mI (68876) MAIN:   Gyro:  X=-1.34 °/s, Y=1.56 °/s, Z=2.14 °/s[0m
+[0;32mI (68876) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (68876) MAIN:   Raw:   AX=485, AY=-127, AZ=7693, GX=-88, GY=102, GZ=140[0m
+[0;33mW (69366) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (69386) MAIN: MPU6050 Data #3200:[0m
+[0;32mI (69386) MAIN:   Accel: X=0.057 g, Y=-0.019 g, Z=0.934 g[0m
+[0;32mI (69386) MAIN:   Gyro:  X=-1.08 °/s, Y=1.39 °/s, Z=2.23 °/s[0m
+[0;32mI (69386) MAIN:   Temp:  26.30 °C[0m
+[0;32mI (69386) MAIN:   Raw:   AX=465, AY=-154, AZ=7653, GX=-71, GY=91, GZ=146[0m
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov  4 2025 22:04:10[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f7fch (129020) map[0m
+[0;32mI (132) esp_image: segment 1: paddr=0002f824 vaddr=3ffb0000 size=007f4h (  2036) load[0m
+[0;32mI (133) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=a0470h (656496) map[0m
+[0;32mI (360) esp_image: segment 3: paddr=000d0498 vaddr=3ffb07f4 size=03758h ( 14168) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000d3bf8 vaddr=40080000 size=1914ch (102732) load[0m
+[0;32mI (406) esp_image: segment 5: paddr=000ecd4c vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (418) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (418) boot: Disabling RNG early entropy source...[0m
+[0;32mI (429) cpu_start: Multicore app[0m
+[0;32mI (437) cpu_start: Pro cpu start user code[0m
+[0;32mI (437) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (437) app_init: Application information:[0m
+[0;32mI (438) app_init: Project name:     mpu6050-tester[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Nov  4 2025 22:04:06[0m
+[0;32mI (450) app_init: ELF file SHA256:  6eb3fc28e...[0m
+[0;32mI (455) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (459) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (462) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (466) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (471) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (477) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (482) heap_init: At 3FFB8628 len 000279D8 (158 KiB): DRAM[0m
+[0;32mI (487) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (492) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (498) heap_init: At 4009914C len 00006EB4 (27 KiB): IRAM[0m
+[0;33mW (504) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig[0m
+[0;32mI (516) spi_flash: detected chip: generic[0m
+[0;32mI (520) spi_flash: flash io: dio[0m
+[0;33mW (523) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (535) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (546) main_task: Started on CPU0[0m
+[0;32mI (556) main_task: Calling app_main()[0m
+[0;32mI (556) MAIN: MPU6050 WebSocket Client Starting...[0m
+[0;32mI (676) MPU6050: MPU6050 initialized successfully[0m
+[0;32mI (676) MPU6050: WHO_AM_I: 0x68 (expected 0x68)[0m
+[0;32mI (676) MPU6050: MPU6050 connection test passed[0m
+[0;32mI (676) MAIN: Connecting to WiFi...[0m
+[0;32mI (686) wifi:wifi driver task: 3ffc0814, prio:23, stack:6656, core=0[0m
+[0;32mI (696) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (696) wifi:wifi certification version: v7.0[0m
+[0;32mI (696) wifi:config NVS flash: enabled[0m
+[0;32mI (696) wifi:config nano formatting: disabled[0m
+[0;32mI (706) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (706) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (716) wifi:Init management short buffer num: 32[0m
+[0;32mI (716) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (716) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (726) wifi:Init static rx buffer num: 10[0m
+[0;32mI (726) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (736) wifi_init: rx ba win: 6[0m
+[0;32mI (736) wifi_init: accept mbox: 6[0m
+[0;32mI (736) wifi_init: tcpip mbox: 32[0m
+[0;32mI (746) wifi_init: udp mbox: 6[0m
+[0;32mI (746) wifi_init: tcp mbox: 6[0m
+[0;32mI (746) wifi_init: tcp tx win: 5760[0m
+[0;32mI (746) wifi_init: tcp rx win: 5760[0m
+[0;32mI (756) wifi_init: tcp mss: 1440[0m
+[0;32mI (756) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (756) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (766) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (856) wifi:mode : sta (94:54:c5:75:64:28)[0m
+[0;32mI (856) wifi:enable tsf[0m
+[0;32mI (856) MAIN: wifi_init_sta finished.[0m
+[0;32mI (876) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (876) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (926) wifi:state: auth -> init (0x1c0)[0m
+[0;32mI (936) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (936) MAIN: Retry to connect to the AP[0m
+[0;32mI (936) MAIN: Connect to the AP fail[0m
+[0;32mI (3356) MAIN: Retry to connect to the AP[0m
+[0;32mI (3356) MAIN: Connect to the AP fail[0m
+[0;32mI (3356) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (3356) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (3416) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (3476) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (3496) wifi:connected with Ce4, aid = 4, channel 11, BW20, bssid = e6:10:26:dd:90:8c[0m
+[0;32mI (3496) wifi:security: WPA2-PSK, phy: bgn, rssi: -51[0m
+[0;32mI (3506) wifi:pm start, type: 1[0m
+
+[0;32mI (3506) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (3526) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us[0m
+[0;32mI (3526) wifi:AP's beacon interval = 102400 us, DTIM period = 2[0m
+[0;32mI (3536) wifi:<ba-add>idx:0 (ifx:0, e6:10:26:dd:90:8c), tid:0, ssn:0, winSize:64[0m
+[0;32mI (4556) esp_netif_handlers: sta ip: 10.175.132.174, mask: 255.255.255.0, gw: 10.175.132.221[0m
+[0;32mI (4556) MAIN: Got IP:10.175.132.174[0m
+[0;32mI (4556) MAIN: Connected to AP SSID:Ce4[0m
+[0;32mI (4556) MAIN: Connecting to ws://10.175.132.216:8765...[0m
+[0;32mI (4566) websocket_client: Started[0m
+[0;32mI (6566) MAIN: Starting MPU6050 data streaming...[0m
+[0;32mI (6566) main_task: Returned from app_main()[0m
+[0;32mI (6566) MAIN: MPU6050 Data #0:[0m
+[0;32mI (6566) MAIN:   Accel: X=0.068 g, Y=-0.015 g, Z=0.940 g[0m
+[0;32mI (6566) MAIN:   Gyro:  X=-0.98 °/s, Y=0.69 °/s, Z=2.32 °/s[0m
+[0;32mI (6576) MAIN:   Temp:  26.30 °C[0m
+[0;32mI (6576) MAIN:   Raw:   AX=553, AY=-123, AZ=7704, GX=-64, GY=45, GZ=152[0m
+[0;33mW (7066) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (7086) MAIN: MPU6050 Data #25:[0m
+[0;32mI (7086) MAIN:   Accel: X=0.066 g, Y=-0.013 g, Z=0.936 g[0m
+[0;32mI (7086) MAIN:   Gyro:  X=-0.93 °/s, Y=0.76 °/s, Z=2.32 °/s[0m
+[0;32mI (7086) MAIN:   Temp:  26.28 °C[0m
+[0;32mI (7086) MAIN:   Raw:   AX=540, AY=-107, AZ=7668, GX=-61, GY=50, GZ=152[0m
+[0;33mW (7576) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (7596) MAIN: MPU6050 Data #50:[0m
+[0;32mI (7596) MAIN:   Accel: X=0.067 g, Y=-0.011 g, Z=0.939 g[0m
+[0;32mI (7596) MAIN:   Gyro:  X=-0.99 °/s, Y=0.78 °/s, Z=2.31 °/s[0m
+[0;32mI (7596) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (7596) MAIN:   Raw:   AX=551, AY=-94, AZ=7696, GX=-65, GY=51, GZ=151[0m
+[0;33mW (8086) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (8106) MAIN: MPU6050 Data #75:[0m
+[0;32mI (8106) MAIN:   Accel: X=0.069 g, Y=-0.013 g, Z=0.937 g[0m
+[0;32mI (8106) MAIN:   Gyro:  X=-0.98 °/s, Y=0.78 °/s, Z=2.34 °/s[0m
+[0;32mI (8106) MAIN:   Temp:  26.28 °C[0m
+[0;32mI (8106) MAIN:   Raw:   AX=564, AY=-106, AZ=7679, GX=-64, GY=51, GZ=153[0m
+[0;33mW (8596) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (8616) MAIN: MPU6050 Data #100:[0m
+[0;32mI (8616) MAIN:   Accel: X=0.069 g, Y=-0.013 g, Z=0.939 g[0m
+[0;32mI (8616) MAIN:   Gyro:  X=-0.93 °/s, Y=0.75 °/s, Z=2.26 °/s[0m
+[0;32mI (8616) MAIN:   Temp:  26.27 °C[0m
+[0;32mI (8616) MAIN:   Raw:   AX=566, AY=-110, AZ=7689, GX=-61, GY=49, GZ=148[0m
+[0;33mW (9106) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (9126) MAIN: MPU6050 Data #125:[0m
+[0;32mI (9126) MAIN:   Accel: X=0.069 g, Y=-0.014 g, Z=0.937 g[0m
+[0;32mI (9126) MAIN:   Gyro:  X=-0.95 °/s, Y=0.75 °/s, Z=2.34 °/s[0m
+[0;32mI (9126) MAIN:   Temp:  26.27 °C[0m
+[0;32mI (9126) MAIN:   Raw:   AX=568, AY=-111, AZ=7674, GX=-62, GY=49, GZ=153[0m
+[0;33mW (9616) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (9636) MAIN: MPU6050 Data #150:[0m
+[0;32mI (9636) MAIN:   Accel: X=0.069 g, Y=-0.014 g, Z=0.938 g[0m
+[0;32mI (9636) MAIN:   Gyro:  X=-0.92 °/s, Y=0.72 °/s, Z=2.32 °/s[0m
+[0;32mI (9636) MAIN:   Temp:  26.28 °C[0m
+[0;32mI (9636) MAIN:   Raw:   AX=569, AY=-114, AZ=7685, GX=-60, GY=47, GZ=152[0m
+[0;33mW (10126) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (10146) MAIN: MPU6050 Data #175:[0m
+[0;32mI (10146) MAIN:   Accel: X=0.069 g, Y=-0.014 g, Z=0.935 g[0m
+[0;32mI (10146) MAIN:   Gyro:  X=-0.93 °/s, Y=0.79 °/s, Z=2.31 °/s[0m
+[0;32mI (10146) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (10146) MAIN:   Raw:   AX=565, AY=-113, AZ=7659, GX=-61, GY=52, GZ=151[0m
+[0;33mW (10636) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (10656) MAIN: MPU6050 Data #200:[0m
+[0;32mI (10656) MAIN:   Accel: X=0.068 g, Y=-0.014 g, Z=0.935 g[0m
+[0;32mI (10656) MAIN:   Gyro:  X=-0.90 °/s, Y=0.70 °/s, Z=2.34 °/s[0m
+[0;32mI (10656) MAIN:   Temp:  26.26 °C[0m
+[0;32mI (10656) MAIN:   Raw:   AX=557, AY=-113, AZ=7660, GX=-59, GY=46, GZ=153[0m
+[0;33mW (11146) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (11166) MAIN: MPU6050 Data #225:[0m
+[0;32mI (11166) MAIN:   Accel: X=0.071 g, Y=-0.014 g, Z=0.940 g[0m
+[0;32mI (11166) MAIN:   Gyro:  X=-0.87 °/s, Y=0.56 °/s, Z=2.32 °/s[0m
+[0;32mI (11166) MAIN:   Temp:  26.28 °C[0m
+[0;32mI (11166) MAIN:   Raw:   AX=582, AY=-116, AZ=7704, GX=-57, GY=37, GZ=152[0m
+[0;33mW (11656) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (11676) MAIN: MPU6050 Data #250:[0m
+[0;32mI (11676) MAIN:   Accel: X=0.065 g, Y=-0.020 g, Z=0.937 g[0m
+[0;32mI (11676) MAIN:   Gyro:  X=-1.13 °/s, Y=0.99 °/s, Z=2.34 °/s[0m
+[0;32mI (11676) MAIN:   Temp:  26.30 °C[0m
+[0;32mI (11676) MAIN:   Raw:   AX=533, AY=-161, AZ=7678, GX=-74, GY=65, GZ=153[0m
+[0;33mW (12166) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (12186) MAIN: MPU6050 Data #275:[0m
+[0;32mI (12186) MAIN:   Accel: X=0.063 g, Y=-0.020 g, Z=0.939 g[0m
+[0;32mI (12186) MAIN:   Gyro:  X=-1.76 °/s, Y=1.4�ets Jul 29 2019 12:21:46[0m
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Nov  4 2025 22:04:10[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1f7fch (129020) map[0m
+[0;32mI (132) esp_image: segment 1: paddr=0002f824 vaddr=3ffb0000 size=007f4h (  2036) load[0m
+[0;32mI (133) esp_image: segment 2: paddr=00030020 vaddr=400d0020 size=a0470h (656496) map[0m
+[0;32mI (360) esp_image: segment 3: paddr=000d0498 vaddr=3ffb07f4 size=03758h ( 14168) load[0m
+[0;32mI (366) esp_image: segment 4: paddr=000d3bf8 vaddr=40080000 size=1914ch (102732) load[0m
+[0;32mI (406) esp_image: segment 5: paddr=000ecd4c vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (418) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (418) boot: Disabling RNG early entropy source...[0m
+[0;32mI (429) cpu_start: Multicore app[0m
+[0;32mI (437) cpu_start: Pro cpu start user code[0m
+[0;32mI (437) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (437) app_init: Application information:[0m
+[0;32mI (438) app_init: Project name:     mpu6050-tester[0m
+[0;32mI (442) app_init: App version:      1[0m
+[0;32mI (445) app_init: Compile time:     Nov  4 2025 22:04:06[0m
+[0;32mI (450) app_init: ELF file SHA256:  6eb3fc28e...[0m
+[0;32mI (455) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (459) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (462) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (466) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (471) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (477) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (482) heap_init: At 3FFB8628 len 000279D8 (158 KiB): DRAM[0m
+[0;32mI (487) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (492) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (498) heap_init: At 4009914C len 00006EB4 (27 KiB): IRAM[0m
+[0;33mW (504) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig[0m
+[0;32mI (516) spi_flash: detected chip: generic[0m
+[0;32mI (520) spi_flash: flash io: dio[0m
+[0;33mW (523) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (535) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (546) main_task: Started on CPU0[0m
+[0;32mI (556) main_task: Calling app_main()[0m
+[0;32mI (556) MAIN: MPU6050 WebSocket Client Starting...[0m
+[0;32mI (676) MPU6050: MPU6050 initialized successfully[0m
+[0;32mI (676) MPU6050: WHO_AM_I: 0x68 (expected 0x68)[0m
+[0;32mI (676) MPU6050: MPU6050 connection test passed[0m
+[0;32mI (676) MAIN: Connecting to WiFi...[0m
+[0;32mI (686) wifi:wifi driver task: 3ffc0814, prio:23, stack:6656, core=0[0m
+[0;32mI (696) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (696) wifi:wifi certification version: v7.0[0m
+[0;32mI (696) wifi:config NVS flash: enabled[0m
+[0;32mI (696) wifi:config nano formatting: disabled[0m
+[0;32mI (706) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (706) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (716) wifi:Init management short buffer num: 32[0m
+[0;32mI (716) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (716) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (726) wifi:Init static rx buffer num: 10[0m
+[0;32mI (726) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (736) wifi_init: rx ba win: 6[0m
+[0;32mI (736) wifi_init: accept mbox: 6[0m
+[0;32mI (736) wifi_init: tcpip mbox: 32[0m
+[0;32mI (746) wifi_init: udp mbox: 6[0m
+[0;32mI (746) wifi_init: tcp mbox: 6[0m
+[0;32mI (746) wifi_init: tcp tx win: 5760[0m
+[0;32mI (746) wifi_init: tcp rx win: 5760[0m
+[0;32mI (756) wifi_init: tcp mss: 1440[0m
+[0;32mI (756) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (756) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (766) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (846) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (876) wifi:mode : sta (94:54:c5:75:64:28)[0m
+[0;32mI (876) wifi:enable tsf[0m
+[0;32mI (886) MAIN: wifi_init_sta finished.[0m
+[0;32mI (906) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (906) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (946) wifi:state: auth -> init (0x1c0)[0m
+[0;32mI (956) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (956) MAIN: Retry to connect to the AP[0m
+[0;32mI (956) MAIN: Connect to the AP fail[0m
+[0;32mI (3376) MAIN: Retry to connect to the AP[0m
+[0;32mI (3376) MAIN: Connect to the AP fail[0m
+[0;32mI (3396) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (3396) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (3456) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (3496) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (3516) wifi:connected with Ce4, aid = 5, channel 11, BW20, bssid = e6:10:26:dd:90:8c[0m
+[0;32mI (3516) wifi:security: WPA2-PSK, phy: bgn, rssi: -50[0m
+[0;32mI (3516) wifi:pm start, type: 1[0m
+
+[0;32mI (3516) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (3546) wifi:dp: 2, bi: 102400, li: 4, scale listen interval from 307200 us to 409600 us[0m
+[0;32mI (3546) wifi:AP's beacon interval = 102400 us, DTIM period = 2[0m
+[0;32mI (3566) wifi:<ba-add>idx:0 (ifx:0, e6:10:26:dd:90:8c), tid:0, ssn:0, winSize:64[0m
+[0;32mI (4606) esp_netif_handlers: sta ip: 10.175.132.174, mask: 255.255.255.0, gw: 10.175.132.221[0m
+[0;32mI (4606) MAIN: Got IP:10.175.132.174[0m
+[0;32mI (4606) MAIN: Connected to AP SSID:Ce4[0m
+[0;32mI (4606) MAIN: Connecting to ws://10.175.132.216:8765...[0m
+[0;32mI (4616) websocket_client: Started[0m
+[0;32mI (6616) MAIN: Starting MPU6050 data streaming...[0m
+[0;32mI (6616) main_task: Returned from app_main()[0m
+[0;32mI (6616) MAIN: MPU6050 Data #0:[0m
+[0;32mI (6616) MAIN:   Accel: X=0.071 g, Y=-0.015 g, Z=0.936 g[0m
+[0;32mI (6616) MAIN:   Gyro:  X=-0.90 °/s, Y=0.75 °/s, Z=2.34 °/s[0m
+[0;32mI (6626) MAIN:   Temp:  26.30 °C[0m
+[0;32mI (6626) MAIN:   Raw:   AX=581, AY=-125, AZ=7669, GX=-59, GY=49, GZ=153[0m
+[0;33mW (7116) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (7136) MAIN: MPU6050 Data #25:[0m
+[0;32mI (7136) MAIN:   Accel: X=0.069 g, Y=-0.015 g, Z=0.937 g[0m
+[0;32mI (7136) MAIN:   Gyro:  X=-0.90 °/s, Y=0.76 °/s, Z=2.27 °/s[0m
+[0;32mI (7136) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (7136) MAIN:   Raw:   AX=569, AY=-124, AZ=7679, GX=-59, GY=50, GZ=149[0m
+[0;33mW (7626) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (7646) MAIN: MPU6050 Data #50:[0m
+[0;32mI (7646) MAIN:   Accel: X=0.069 g, Y=-0.012 g, Z=0.935 g[0m
+[0;32mI (7646) MAIN:   Gyro:  X=-0.95 °/s, Y=0.81 °/s, Z=2.32 °/s[0m
+[0;32mI (7646) MAIN:   Temp:  26.31 °C[0m
+[0;32mI (7646) MAIN:   Raw:   AX=568, AY=-97, AZ=7663, GX=-62, GY=53, GZ=152[0m
+[0;33mW (8136) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (8156) MAIN: MPU6050 Data #75:[0m
+[0;32mI (8156) MAIN:   Accel: X=0.068 g, Y=-0.016 g, Z=0.941 g[0m
+[0;32mI (8156) MAIN:   Gyro:  X=-0.96 °/s, Y=0.70 °/s, Z=2.31 °/s[0m
+[0;32mI (8156) MAIN:   Temp:  26.30 °C[0m
+[0;32mI (8156) MAIN:   Raw:   AX=561, AY=-129, AZ=7705, GX=-63, GY=46, GZ=151[0m
+[0;33mW (8646) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (8666) MAIN: MPU6050 Data #100:[0m
+[0;32mI (8666) MAIN:   Accel: X=0.068 g, Y=-0.012 g, Z=0.935 g[0m
+[0;32mI (8666) MAIN:   Gyro:  X=-0.93 °/s, Y=0.73 °/s, Z=2.32 °/s[0m
+[0;32mI (8666) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (8666) MAIN:   Raw:   AX=555, AY=-96, AZ=7658, GX=-61, GY=48, GZ=152[0m
+[0;33mW (9156) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (9176) MAIN: MPU6050 Data #125:[0m
+[0;32mI (9176) MAIN:   Accel: X=0.071 g, Y=-0.014 g, Z=0.942 g[0m
+[0;32mI (9176) MAIN:   Gyro:  X=-0.95 °/s, Y=0.72 °/s, Z=2.26 °/s[0m
+[0;32mI (9176) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (9176) MAIN:   Raw:   AX=582, AY=-117, AZ=7716, GX=-62, GY=47, GZ=148[0m
+[0;33mW (9666) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (9686) MAIN: MPU6050 Data #150:[0m
+[0;32mI (9686) MAIN:   Accel: X=0.070 g, Y=-0.012 g, Z=0.940 g[0m
+[0;32mI (9686) MAIN:   Gyro:  X=-0.85 °/s, Y=0.72 °/s, Z=2.26 °/s[0m
+[0;32mI (9686) MAIN:   Temp:  26.31 °C[0m
+[0;32mI (9686) MAIN:   Raw:   AX=577, AY=-99, AZ=7700, GX=-56, GY=47, GZ=148[0m
+[0;33mW (10176) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (10196) MAIN: MPU6050 Data #175:[0m
+[0;32mI (10196) MAIN:   Accel: X=0.068 g, Y=-0.010 g, Z=0.934 g[0m
+[0;32mI (10196) MAIN:   Gyro:  X=-0.90 °/s, Y=0.69 °/s, Z=2.29 °/s[0m
+[0;32mI (10196) MAIN:   Temp:  26.30 °C[0m
+[0;32mI (10196) MAIN:   Raw:   AX=559, AY=-80, AZ=7650, GX=-59, GY=45, GZ=150[0m
+[0;33mW (10686) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (10706) MAIN: MPU6050 Data #200:[0m
+[0;32mI (10706) MAIN:   Accel: X=0.070 g, Y=-0.015 g, Z=0.938 g[0m
+[0;32mI (10706) MAIN:   Gyro:  X=-0.90 °/s, Y=0.70 °/s, Z=2.29 °/s[0m
+[0;32mI (10706) MAIN:   Temp:  26.32 °C[0m
+[0;32mI (10706) MAIN:   Raw:   AX=572, AY=-124, AZ=7684, GX=-59, GY=46, GZ=150[0m
+[0;33mW (11196) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (11216) MAIN: MPU6050 Data #225:[0m
+[0;32mI (11216) MAIN:   Accel: X=0.070 g, Y=-0.014 g, Z=0.937 g[0m
+[0;32mI (11216) MAIN:   Gyro:  X=-0.92 °/s, Y=0.73 °/s, Z=2.32 °/s[0m
+[0;32mI (11216) MAIN:   Temp:  26.30 °C[0m
+[0;32mI (11216) MAIN:   Raw:   AX=570, AY=-112, AZ=7674, GX=-60, GY=48, GZ=152[0m
+[0;33mW (11706) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (11726) MAIN: MPU6050 Data #250:[0m
+[0;32mI (11726) MAIN:   Accel: X=0.068 g, Y=-0.013 g, Z=0.937 g[0m
+[0;32mI (11726) MAIN:   Gyro:  X=-0.90 °/s, Y=0.70 °/s, Z=2.27 °/s[0m
+[0;32mI (11726) MAIN:   Temp:  26.31 °C[0m
+[0;32mI (11726) MAIN:   Raw:   AX=553, AY=-105, AZ=7672, GX=-59, GY=46, GZ=149[0m
+[0;33mW (12216) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (12236) MAIN: MPU6050 Data #275:[0m
+[0;32mI (12236) MAIN:   Accel: X=0.070 g, Y=-0.015 g, Z=0.939 g[0m
+[0;32mI (12236) MAIN:   Gyro:  X=-0.93 °/s, Y=0.73 °/s, Z=2.27 °/s[0m
+[0;32mI (12236) MAIN:   Temp:  26.30 °C[0m
+[0;32mI (12236) MAIN:   Raw:   AX=577, AY=-120, AZ=7694, GX=-61, GY=48, GZ=149[0m
+[0;33mW (12726) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (12746) MAIN: MPU6050 Data #300:[0m
+[0;32mI (12746) MAIN:   Accel: X=0.073 g, Y=-0.012 g, Z=0.936 g[0m
+[0;32mI (12746) MAIN:   Gyro:  X=-0.89 °/s, Y=0.75 °/s, Z=2.31 °/s[0m
+[0;32mI (12746) MAIN:   Temp:  26.31 °C[0m
+[0;32mI (12746) MAIN:   Raw:   AX=601, AY=-101, AZ=7668, GX=-58, GY=49, GZ=151[0m
+[0;33mW (13236) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (13256) MAIN: MPU6050 Data #325:[0m
+[0;32mI (13256) MAIN:   Accel: X=0.068 g, Y=-0.014 g, Z=0.940 g[0m
+[0;32mI (13256) MAIN:   Gyro:  X=-0.96 °/s, Y=0.76 °/s, Z=2.29 °/s[0m
+[0;32mI (13256) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (13256) MAIN:   Raw:   AX=554, AY=-114, AZ=7699, GX=-63, GY=50, GZ=150[0m
+[0;33mW (13746) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (13766) MAIN: MPU6050 Data #350:[0m
+[0;32mI (13766) MAIN:   Accel: X=0.072 g, Y=-0.013 g, Z=0.937 g[0m
+[0;32mI (13766) MAIN:   Gyro:  X=-0.90 °/s, Y=0.66 °/s, Z=2.32 °/s[0m
+[0;32mI (13766) MAIN:   Temp:  26.31 °C[0m
+[0;32mI (13766) MAIN:   Raw:   AX=587, AY=-105, AZ=7674, GX=-59, GY=43, GZ=152[0m
+[0;33mW (14256) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (14276) MAIN: MPU6050 Data #375:[0m
+[0;32mI (14276) MAIN:   Accel: X=0.067 g, Y=-0.016 g, Z=0.939 g[0m
+[0;32mI (14276) MAIN:   Gyro:  X=-0.85 °/s, Y=0.70 °/s, Z=2.26 °/s[0m
+[0;32mI (14276) MAIN:   Temp:  26.31 °C[0m
+[0;32mI (14276) MAIN:   Raw:   AX=547, AY=-128, AZ=7696, GX=-56, GY=46, GZ=148[0m
+[1;31mE (14626) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (14626) transport_base: Failed to open a new connection: 32774[0m
+[1;31mE (14626) transport_ws: Error connecting to host 10.175.132.216:8765[0m
+[1;31mE (14626) websocket_client: esp_transport_connect() failed with -1, transport_error=ESP_ERR_ESP_TLS_CONNECTION_TIMEOUT, tls_error_code=0, tls_flags=0, esp_ws_handshake_status_code=0, errno=119[0m
+[1;31mE (14646) MAIN: ⚠️  WEBSOCKET_EVENT_ERROR - Connection issue detected[0m
+[0;32mI (14646) websocket_client: Reconnect after 10000 ms[0m
+[0;33mW (14656) MAIN: ❌ WEBSOCKET_EVENT_DISCONNECTED - Attempting to reconnect...[0m
+[0;33mW (14786) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (14806) MAIN: MPU6050 Data #400:[0m
+[0;32mI (14806) MAIN:   Accel: X=0.069 g, Y=-0.014 g, Z=0.933 g[0m
+[0;32mI (14806) MAIN:   Gyro:  X=-0.95 °/s, Y=0.69 °/s, Z=2.27 °/s[0m
+[0;32mI (14806) MAIN:   Temp:  26.30 °C[0m
+[0;32mI (14806) MAIN:   Raw:   AX=569, AY=-118, AZ=7647, GX=-62, GY=45, GZ=149[0m
+[0;33mW (15296) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (15316) MAIN: MPU6050 Data #425:[0m
+[0;32mI (15316) MAIN:   Accel: X=0.068 g, Y=-0.014 g, Z=0.940 g[0m
+[0;32mI (15316) MAIN:   Gyro:  X=-0.95 °/s, Y=0.75 °/s, Z=2.32 °/s[0m
+[0;32mI (15316) MAIN:   Temp:  26.32 °C[0m
+[0;32mI (15316) MAIN:   Raw:   AX=555, AY=-116, AZ=7701, GX=-62, GY=49, GZ=152[0m
+[0;33mW (15806) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (15826) MAIN: MPU6050 Data #450:[0m
+[0;32mI (15826) MAIN:   Accel: X=0.073 g, Y=-0.013 g, Z=0.936 g[0m
+[0;32mI (15826) MAIN:   Gyro:  X=-0.98 °/s, Y=0.73 °/s, Z=2.32 °/s[0m
+[0;32mI (15826) MAIN:   Temp:  26.32 °C[0m
+[0;32mI (15826) MAIN:   Raw:   AX=596, AY=-109, AZ=7665, GX=-64, GY=48, GZ=152[0m
+[0;33mW (16316) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (16336) MAIN: MPU6050 Data #475:[0m
+[0;32mI (16336) MAIN:   Accel: X=0.074 g, Y=-0.016 g, Z=0.939 g[0m
+[0;32mI (16336) MAIN:   Gyro:  X=-0.95 °/s, Y=0.73 °/s, Z=2.38 °/s[0m
+[0;32mI (16336) MAIN:   Temp:  26.29 °C[0m
+[0;32mI (16336) MAIN:   Raw:   AX=610, AY=-131, AZ=7691, GX=-62, GY=48, GZ=156[0m
+[0;33mW (16826) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (16846) MAIN: MPU6050 Data #500:[0m
+[0;32mI (16846) MAIN:   Accel: X=0.070 g, Y=-0.013 g, Z=0.938 g[0m
+[0;32mI (16846) MAIN:   Gyro:  X=-0.89 °/s, Y=0.76 °/s, Z=2.27 °/s[0m
+[0;32mI (16846) MAIN:   Temp:  26.31 °C[0m
+[0;32mI (16846) MAIN:   Raw:   AX=570, AY=-109, AZ=7686, GX=-58, GY=50, GZ=149[0m
+[0;33mW (17336) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (17356) MAIN: MPU6050 Data #525:[0m
+[0;32mI (17356) MAIN:   Accel: X=0.072 g, Y=-0.015 g, Z=0.939 g[0m
+[0;32mI (17356) MAIN:   Gyro:  X=-0.93 °/s, Y=0.70 °/s, Z=2.34 °/s[0m
+[0;32mI (17356) MAIN:   Temp:  26.31 °C[0m
+[0;32mI (17356) MAIN:   Raw:   AX=592, AY=-124, AZ=7694, GX=-61, GY=46, GZ=153[0m
+[0;33mW (17846) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (17866) MAIN: MPU6050 Data #550:[0m
+[0;32mI (17866) MAIN:   Accel: X=0.068 g, Y=-0.012 g, Z=0.940 g[0m
+[0;32mI (17866) MAIN:   Gyro:  X=-0.93 °/s, Y=0.75 °/s, Z=2.31 °/s[0m
+[0;32mI (17866) MAIN:   Temp:  26.33 °C[0m
+[0;32mI (17866) MAIN:   Raw:   AX=561, AY=-99, AZ=7704, GX=-61, GY=49, GZ=151[0m
+[0;33mW (18356) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (18376) MAIN: MPU6050 Data #575:[0m
+[0;32mI (18376) MAIN:   Accel: X=0.066 g, Y=-0.013 g, Z=0.937 g[0m
+[0;32mI (18376) MAIN:   Gyro:  X=-0.96 °/s, Y=0.76 °/s, Z=2.31 °/s[0m
+[0;32mI (18376) MAIN:   Temp:  26.31 °C[0m
+[0;32mI (18376) MAIN:   Raw:   AX=543, AY=-110, AZ=7673, GX=-63, GY=50, GZ=151[0m
+[0;33mW (18866) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (18886) MAIN: MPU6050 Data #600:[0m
+[0;32mI (18886) MAIN:   Accel: X=0.071 g, Y=-0.014 g, Z=0.937 g[0m
+[0;32mI (18886) MAIN:   Gyro:  X=-0.92 °/s, Y=0.64 °/s, Z=2.29 °/s[0m
+[0;32mI (18886) MAIN:   Temp:  26.32 °C[0m
+[0;32mI (18886) MAIN:   Raw:   AX=585, AY=-117, AZ=7672, GX=-60, GY=42, GZ=150[0m
+[0;33mW (19376) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (19396) MAIN: MPU6050 Data #625:[0m
+[0;32mI (19396) MAIN:   Accel: X=0.070 g, Y=-0.012 g, Z=0.937 g[0m
+[0;32mI (19396) MAIN:   Gyro:  X=-0.90 °/s, Y=0.75 °/s, Z=2.27 °/s[0m
+[0;32mI (19396) MAIN:   Temp:  26.31 °C[0m
+[0;32mI (19396) MAIN:   Raw:   AX=571, AY=-100, AZ=7676, GX=-59, GY=49, GZ=149[0m
+[0;33mW (19886) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (19906) MAIN: MPU6050 Data #650:[0m
+[0;32mI (19906) MAIN:   Accel: X=0.074 g, Y=-0.014 g, Z=0.938 g[0m
+[0;32mI (19906) MAIN:   Gyro:  X=-0.96 °/s, Y=0.72 °/s, Z=2.29 °/s[0m
+[0;32mI (19906) MAIN:   Temp:  26.32 °C[0m
+[0;32mI (19906) MAIN:   Raw:   AX=606, AY=-117, AZ=7688, GX=-63, GY=47, GZ=150[0m
+[0;33mW (20396) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (20416) MAIN: MPU6050 Data #675:[0m
+[0;32mI (20416) MAIN:   Accel: X=0.072 g, Y=-0.011 g, Z=0.937 g[0m
+[0;32mI (20416) MAIN:   Gyro:  X=-0.93 °/s, Y=0.73 °/s, Z=2.31 °/s[0m
+[0;32mI (20416) MAIN:   Temp:  26.32 °C[0m
+[0;32mI (20416) MAIN:   Raw:   AX=590, AY=-93, AZ=7679, GX=-61, GY=48, GZ=151[0m
+[0;33mW (20906) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (20926) MAIN: MPU6050 Data #700:[0m
+[0;32mI (20926) MAIN:   Accel: X=0.070 g, Y=-0.014 g, Z=0.937 g[0m
+[0;32mI (20926) MAIN:   Gyro:  X=-0.93 °/s, Y=0.75 °/s, Z=2.29 °/s[0m
+[0;32mI (20926) MAIN:   Temp:  26.33 °C[0m
+[0;32mI (20926) MAIN:   Raw:   AX=576, AY=-115, AZ=7672, GX=-61, GY=49, GZ=150[0m
+[0;33mW (21416) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (21436) MAIN: MPU6050 Data #725:[0m
+[0;32mI (21436) MAIN:   Accel: X=0.069 g, Y=-0.014 g, Z=0.937 g[0m
+[0;32mI (21436) MAIN:   Gyro:  X=-0.90 °/s, Y=0.72 °/s, Z=2.32 °/s[0m
+[0;32mI (21436) MAIN:   Temp:  26.33 °C[0m
+[0;32mI (21436) MAIN:   Raw:   AX=562, AY=-113, AZ=7676, GX=-59, GY=47, GZ=152[0m
+[0;33mW (21926) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (21946) MAIN: MPU6050 Data #750:[0m
+[0;32mI (21946) MAIN:   Accel: X=0.067 g, Y=-0.013 g, Z=0.933 g[0m
+[0;32mI (21946) MAIN:   Gyro:  X=-0.95 °/s, Y=0.73 °/s, Z=2.27 °/s[0m
+[0;32mI (21946) MAIN:   Temp:  26.32 °C[0m
+[0;32mI (21946) MAIN:   Raw:   AX=549, AY=-107, AZ=7647, GX=-62, GY=48, GZ=149[0m
+[0;33mW (22436) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (22456) MAIN: MPU6050 Data #775:[0m
+[0;32mI (22456) MAIN:   Accel: X=0.071 g, Y=-0.013 g, Z=0.935 g[0m
+[0;32mI (22456) MAIN:   Gyro:  X=-0.92 °/s, Y=0.72 °/s, Z=2.29 °/s[0m
+[0;32mI (22456) MAIN:   Temp:  26.31 °C[0m
+[0;32mI (22456) MAIN:   Raw:   AX=584, AY=-106, AZ=7663, GX=-60, GY=47, GZ=150[0m
+[0;33mW (22946) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (22966) MAIN: MPU6050 Data #800:[0m
+[0;32mI (22966) MAIN:   Accel: X=0.069 g, Y=-0.013 g, Z=0.935 g[0m
+[0;32mI (22966) MAIN:   Gyro:  X=-0.90 °/s, Y=0.72 °/s, Z=2.32 °/s[0m
+[0;32mI (22966) MAIN:   Temp:  26.35 °C[0m
+[0;32mI (22966) MAIN:   Raw:   AX=563, AY=-110, AZ=7661, GX=-59, GY=47, GZ=152[0m
+[0;33mW (23456) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (23476) MAIN: MPU6050 Data #825:[0m
+[0;32mI (23476) MAIN:   Accel: X=0.069 g, Y=-0.015 g, Z=0.935 g[0m
+[0;32mI (23476) MAIN:   Gyro:  X=-0.95 °/s, Y=0.73 °/s, Z=2.29 °/s[0m
+[0;32mI (23476) MAIN:   Temp:  26.34 °C[0m
+[0;32mI (23476) MAIN:   Raw:   AX=562, AY=-125, AZ=7659, GX=-62, GY=48, GZ=150[0m
+[0;33mW (23966) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (23986) MAIN: MPU6050 Data #850:[0m
+[0;32mI (23986) MAIN:   Accel: X=0.071 g, Y=-0.016 g, Z=0.939 g[0m
+[0;32mI (23986) MAIN:   Gyro:  X=-0.89 °/s, Y=0.73 °/s, Z=2.29 °/s[0m
+[0;32mI (23986) MAIN:   Temp:  26.34 °C[0m
+[0;32mI (23986) MAIN:   Raw:   AX=578, AY=-135, AZ=7690, GX=-58, GY=48, GZ=150[0m
+[0;33mW (24476) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (24496) MAIN: MPU6050 Data #875:[0m
+[0;32mI (24496) MAIN:   Accel: X=0.069 g, Y=-0.016 g, Z=0.937 g[0m
+[0;32mI (24496) MAIN:   Gyro:  X=-0.95 °/s, Y=0.76 °/s, Z=2.26 °/s[0m
+[0;32mI (24496) MAIN:   Temp:  26.34 °C[0m
+[0;32mI (24496) MAIN:   Raw:   AX=563, AY=-134, AZ=7678, GX=-62, GY=50, GZ=148[0m
+[0;33mW (24986) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (25006) MAIN: MPU6050 Data #900:[0m
+[0;32mI (25006) MAIN:   Accel: X=0.069 g, Y=-0.012 g, Z=0.935 g[0m
+[0;32mI (25006) MAIN:   Gyro:  X=-0.95 °/s, Y=0.81 °/s, Z=2.31 °/s[0m
+[0;32mI (25006) MAIN:   Temp:  26.35 °C[0m
+[0;32mI (25006) MAIN:   Raw:   AX=568, AY=-101, AZ=7662, GX=-62, GY=53, GZ=151[0m
+[0;33mW (25496) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (25516) MAIN: MPU6050 Data #925:[0m
+[0;32mI (25516) MAIN:   Accel: X=0.071 g, Y=-0.013 g, Z=0.940 g[0m
+[0;32mI (25516) MAIN:   Gyro:  X=-0.98 °/s, Y=0.75 °/s, Z=2.31 °/s[0m
+[0;32mI (25516) MAIN:   Temp:  26.35 °C[0m
+[0;32mI (25516) MAIN:   Raw:   AX=581, AY=-107, AZ=7698, GX=-64, GY=49, GZ=151[0m
+[0;33mW (26006) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (26026) MAIN: MPU6050 Data #950:[0m
+[0;32mI (26026) MAIN:   Accel: X=0.071 g, Y=-0.015 g, Z=0.938 g[0m
+[0;32mI (26026) MAIN:   Gyro:  X=-0.89 °/s, Y=0.70 °/s, Z=2.27 °/s[0m
+[0;32mI (26026) MAIN:   Temp:  26.33 °C[0m
+[0;32mI (26026) MAIN:   Raw:   AX=582, AY=-126, AZ=7683, GX=-58, GY=46, GZ=149[0m
+[0;33mW (26516) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (26536) MAIN: MPU6050 Data #975:[0m
+[0;32mI (26536) MAIN:   Accel: X=0.071 g, Y=-0.014 g, Z=0.941 g[0m
+[0;32mI (26536) MAIN:   Gyro:  X=-0.95 °/s, Y=0.70 °/s, Z=2.34 °/s[0m
+[0;32mI (26536) MAIN:   Temp:  26.31 °C[0m
+[0;32mI (26536) MAIN:   Raw:   AX=580, AY=-114, AZ=7709, GX=-62, GY=46, GZ=153[0m
+[0;33mW (27026) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (27046) MAIN: MPU6050 Data #1000:[0m
+[0;32mI (27046) MAIN:   Accel: X=0.070 g, Y=-0.013 g, Z=0.937 g[0m
+[0;32mI (27046) MAIN:   Gyro:  X=-0.93 °/s, Y=0.75 °/s, Z=2.29 °/s[0m
+[0;32mI (27046) MAIN:   Temp:  26.34 °C[0m
+[0;32mI (27046) MAIN:   Raw:   AX=575, AY=-108, AZ=7678, GX=-61, GY=49, GZ=150[0m
+[0;33mW (27536) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (27556) MAIN: MPU6050 Data #1025:[0m
+[0;32mI (27556) MAIN:   Accel: X=0.206 g, Y=-0.026 g, Z=0.862 g[0m
+[0;32mI (27556) MAIN:   Gyro:  X=0.89 °/s, Y=-5.30 °/s, Z=3.62 °/s[0m
+[0;32mI (27556) MAIN:   Temp:  26.35 °C[0m
+[0;32mI (27556) MAIN:   Raw:   AX=1685, AY=-212, AZ=7064, GX=58, GY=-347, GZ=237[0m
+[0;33mW (28046) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (28066) MAIN: MPU6050 Data #1050:[0m
+[0;32mI (28066) MAIN:   Accel: X=0.069 g, Y=-0.012 g, Z=0.934 g[0m
+[0;32mI (28066) MAIN:   Gyro:  X=-0.96 °/s, Y=0.69 °/s, Z=2.34 °/s[0m
+[0;32mI (28066) MAIN:   Temp:  26.32 °C[0m
+[0;32mI (28066) MAIN:   Raw:   AX=567, AY=-100, AZ=7648, GX=-63, GY=45, GZ=153[0m
+[0;33mW (28556) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (28576) MAIN: MPU6050 Data #1075:[0m
+[0;32mI (28576) MAIN:   Accel: X=0.070 g, Y=-0.016 g, Z=0.935 g[0m
+[0;32mI (28576) MAIN:   Gyro:  X=-0.93 °/s, Y=0.87 °/s, Z=2.29 °/s[0m
+[0;32mI (28576) MAIN:   Temp:  26.33 °C[0m
+[0;32mI (28576) MAIN:   Raw:   AX=571, AY=-129, AZ=7661, GX=-61, GY=57, GZ=150[0m
+[0;33mW (29066) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (29086) MAIN: MPU6050 Data #1100:[0m
+[0;32mI (29086) MAIN:   Accel: X=0.071 g, Y=-0.012 g, Z=0.937 g[0m
+[0;32mI (29086) MAIN:   Gyro:  X=-0.90 °/s, Y=0.69 °/s, Z=2.27 °/s[0m
+[0;32mI (29086) MAIN:   Temp:  26.36 °C[0m
+[0;32mI (29086) MAIN:   Raw:   AX=583, AY=-99, AZ=7677, GX=-59, GY=45, GZ=149[0m
+[0;33mW (29576) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (29596) MAIN: MPU6050 Data #1125:[0m
+[0;32mI (29596) MAIN:   Accel: X=0.072 g, Y=-0.012 g, Z=0.933 g[0m
+[0;32mI (29596) MAIN:   Gyro:  X=-0.81 °/s, Y=0.53 °/s, Z=2.32 °/s[0m
+[0;32mI (29596) MAIN:   Temp:  26.34 °C[0m
+[0;32mI (29596) MAIN:   Raw:   AX=592, AY=-101, AZ=7641, GX=-53, GY=35, GZ=152[0m
+[0;33mW (30086) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (30106) MAIN: MPU6050 Data #1150:[0m
+[0;32mI (30106) MAIN:   Accel: X=0.069 g, Y=-0.012 g, Z=0.936 g[0m
+[0;32mI (30106) MAIN:   Gyro:  X=-0.90 °/s, Y=0.70 °/s, Z=2.31 °/s[0m
+[0;32mI (30106) MAIN:   Temp:  26.33 °C[0m
+[0;32mI (30106) MAIN:   Raw:   AX=562, AY=-98, AZ=7668, GX=-59, GY=46, GZ=151[0m
+[0;33mW (30596) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (30616) MAIN: MPU6050 Data #1175:[0m
+[0;32mI (30616) MAIN:   Accel: X=0.070 g, Y=-0.013 g, Z=0.935 g[0m
+[0;32mI (30616) MAIN:   Gyro:  X=-0.90 °/s, Y=0.73 °/s, Z=2.29 °/s[0m
+[0;32mI (30616) MAIN:   Temp:  26.35 °C[0m
+[0;32mI (30616) MAIN:   Raw:   AX=576, AY=-109, AZ=7661, GX=-59, GY=48, GZ=150[0m
+[0;33mW (31106) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (31126) MAIN: MPU6050 Data #1200:[0m
+[0;32mI (31126) MAIN:   Accel: X=0.073 g, Y=-0.015 g, Z=0.938 g[0m
+[0;32mI (31126) MAIN:   Gyro:  X=-0.98 °/s, Y=0.79 °/s, Z=2.27 °/s[0m
+[0;32mI (31126) MAIN:   Temp:  26.34 °C[0m
+[0;32mI (31126) MAIN:   Raw:   AX=594, AY=-120, AZ=7683, GX=-64, GY=52, GZ=149[0m
+[0;33mW (31616) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (31636) MAIN: MPU6050 Data #1225:[0m
+[0;32mI (31636) MAIN:   Accel: X=0.070 g, Y=-0.013 g, Z=0.937 g[0m
+[0;32mI (31636) MAIN:   Gyro:  X=-0.93 °/s, Y=0.70 °/s, Z=2.32 °/s[0m
+[0;32mI (31636) MAIN:   Temp:  26.34 °C[0m
+[0;32mI (31636) MAIN:   Raw:   AX=572, AY=-108, AZ=7678, GX=-61, GY=46, GZ=152[0m
+[0;33mW (32126) MAIN: WebSocket not connected, data not sent[0m
+[0;32mI (32146) MAIN: MPU6050 Data #1250:[0m
+[0;32mI (32146) MAIN:   Accel: X=0.069 g, Y=-0.011 g, Z=0.940 g[0m
+[0;32mI (32146) MAIN:   Gyro:  X=-0.93 °/s, Y=0.78 °/s, Z=2.32 °/s[0m
+[0;32mI (32146) MAIN:   Temp:  26.32 °C[0m
+[0;32mI (32146) MAIN:   Raw:   AX=568, AY=-93, AZ=7697, GX=-61, GY=51, GZ=152[0m
